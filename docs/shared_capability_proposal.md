@@ -1,6 +1,6 @@
 # Shared capability proposal
 
-The newer [daily-use activation proposal](daily_use_activation.md) supersedes the reference-only skill staging below. Seven self-contained native skills are now generated from allowlisted canonical files, with one shared physical skill set and Claude discovery aliases. MCP snippets remain optional, inactive and outside the rollout write set. Runtime certification is still pending.
+The newer [daily-use activation](daily_use_activation.md) supersedes the reference-only skill staging below. The owner approved and activated seven self-contained generated skills, one shared physical skill set and Claude discovery aliases, alongside native defaults across 13 namespaces. MCP snippets remain optional, inactive and outside the rollout write set. Runtime certification is still pending.
 
 This is a proposed selection, not approval to install, activate, connect or change permissions. Evidence AV-C1 is the preserved skills/configuration inventory; AV-C2 is the current runtime evidence and inert native-format staging plan.
 

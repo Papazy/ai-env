@@ -1,6 +1,6 @@
-# Daily-use activation: exact proposal awaiting approval
+# Daily-use native activation
 
-No live profile has been changed in this phase. Existing confirmed preferences, private records and account configuration are preserved. The staged change addresses the observed headless context-read failures; native runtime success is not yet established.
+The owner explicitly approved the exact plan below on 28 November 2026. All 36 managed entries are now active across 13 namespaces. Readback, backup integrity, a no-op reapply and rollback preview passed. Confirmed preferences and account configuration are preserved. Native runtime success is not yet established.
 
 ## Native interactive loading evaluated first
 
@@ -28,7 +28,7 @@ Generate seven self-contained native skills from twelve explicitly allowlisted c
 
 Generated handoff/proposal records belong to an explicitly selected project/local location, not a global automatically loaded task store. Private memory, review queues, backups, research evidence, credentials, project registry and project-specific content are not generator inputs. The canonical source remains authoritative; edits to generated outputs are treated as conflicts, not automatically overwritten.
 
-## Exact proposed writes
+## Approved and applied writes
 
 Plan ID: `16146cc6ad7f1d45667ea2aa4a068cf45ac18f01a8047c42afeda2df6d8dca1a`.
 
@@ -49,7 +49,7 @@ Total: 36 managed entries (8 instruction files, 7 skill files, 21 symlinks), wit
 
 OpenCode can scan shared skills and the default-Claude alias location. Both resolve to the same physical files with identical names/content. Native catalog deduplication on this installed version is unverified and must be inspected in the focused runtime test; do not certify parity from the symlinks alone. Existing conflicting ai-env skill definitions cause staging refusal rather than replacement.
 
-The complete private approval artifact contains exact absolute paths, preimages, modes, payload/source/implementation hashes, affected aliases and recovery locations. It is under adapters/private/native-rollout/<plan-id>/plan.json; review local owner_review.md alongside it. Changing source files, implementation, selected profiles or target state requires a new exact plan and approval.
+The complete private approval artifact contains exact absolute paths, preimages, modes, payload/source/implementation hashes, affected aliases and recovery locations. It is under adapters/private/native-rollout/<plan-id>/plan.json; local owner_review.md records the reviewed scope and owner-approval.json records direct approval. Changing source files, implementation, selected profiles or target state requires a new exact plan and approval.
 
 ## Permission and account changes
 
@@ -83,9 +83,11 @@ Context7 stays optional and staged. Codex/OpenCode snippets remain disabled; Cla
 
 ## Deterministic results and next gate
 
-Fifty-one deterministic tests pass: the preceding 38 plus 13 rollout checks. They cover private canary exclusion, confirmed-standard preservation, repeated generation/apply, physical alias grouping, dynamic profile discovery, exact approval, collisions, changed modes/content, corrupt plan/payload/backup refusal, interrupted apply/rollback recovery and exact rollback on synthetic homes. Live dry-run proposes 36 entries; zero live writes have occurred. No new model call has been made.
+Fifty-one deterministic tests passed before activation: the preceding 38 plus 13 rollout checks. They cover private canary exclusion, confirmed-standard preservation, repeated generation/apply, physical alias grouping, dynamic profile discovery, exact approval, collisions, changed modes/content, corrupt plan/payload/backup refusal, interrupted apply/rollback recovery and exact rollback on synthetic homes. Approved live apply changed 36 entries. Readback confirms every after-state, seven backup hashes, unchanged physical instruction aliases and all 21 skill symlinks. Reapply changed zero entries; rollback preview covers 36. No new model call has been made.
 
-Approval requested now is only for the exact native rollout above, with zero permission/MCP changes. After approved activation and readback, propose a separate minimal quota allowance: one fresh Claude1 session and one OpenCode session in a synthetic repository, checking native preference availability and one on-demand PR skill, confirming repository root and inspecting native skill/tool evidence. Native permissions should be answered by the owner only for the displayed operation. Stop on denial, duplicate catalog ambiguity or missing evidence; no automatic retry. A later fresh-session preference update is a separate test, not implied by a single response.
+The activation approval allowed no model calls. The next separate approval is a minimal quota allowance: one fresh Claude1 session and one OpenCode session in a synthetic repository, checking native preference availability and one on-demand PR skill, confirming repository root and inspecting native skill/tool evidence. Native permissions should be answered by the owner only for the displayed operation. Stop on denial, duplicate catalog ambiguity or missing evidence; no automatic retry. A later fresh-session preference update is a separate test, not implied by a single response.
+
+All 2,509 historical baseline files and five canonical personalization/standard files retain their validated hashes. Of 193 protected file paths, 181 are unchanged and 12 reflect the seven approved existing physical instruction writes plus their five aliases; there are zero unplanned protected changes. The eighth instruction file was previously absent. All provider, permission and MCP configuration files remain unchanged. Native instructions echoed into the current conversation are corroborating configuration evidence, not an independent controlled runtime experiment.
 
 ## Compatibility sources and limits
 

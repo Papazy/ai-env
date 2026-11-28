@@ -136,17 +136,33 @@
   },
   "native_rollout_proposal": {
     "MCP_changes": [],
+    "approval_reference": "Direct owner approval of exact 36-entry rollout, 28 November 2026",
+    "approved_plan_id": "16146cc6ad7f1d45667ea2aa4a068cf45ac18f01a8047c42afeda2df6d8dca1a",
     "context": "generated native defaults plus self-contained on-demand skills",
     "executor": "bin/rollout.py",
     "permission_changes": [],
     "private_plan_directory": "adapters/private/native-rollout",
     "runtime": "unverified; no new model quota approved",
     "source_generator": "bin/native_context.py",
-    "status": "staged; owner approval pending"
+    "status": "owner approved and active; native runtime verification pending"
   },
   "portable_skills": {
     "approved": [],
-    "policy": "Seven self-contained generated skills are proposed for exact-plan native rollout; not yet approved or installed. Existing native skills, providers and permissions are preserved.",
+    "native_activation": {
+      "approved_skills": [
+        "ai-env-context",
+        "ai-env-pr",
+        "ai-env-verify",
+        "ai-env-handoff",
+        "ai-env-preference",
+        "ai-env-writing",
+        "ai-env-ui"
+      ],
+      "configuration": "active",
+      "plan_id": "16146cc6ad7f1d45667ea2aa4a068cf45ac18f01a8047c42afeda2df6d8dca1a",
+      "runtime": "unverified"
+    },
+    "policy": "The exact native plan approves and installs the seven generated skills. The legacy-manager approved list stays empty; its mutations are blocked while the native transaction is active. No provider, permission or MCP installation is synchronized.",
     "proposed": [
       "ai-env-context",
       "ai-env-pr",
@@ -156,7 +172,7 @@
       "ai-env-writing",
       "ai-env-ui"
     ],
-    "status": "unverified"
+    "status": "native configuration active; runtime unverified"
   },
   "profile_exceptions": [
     {
