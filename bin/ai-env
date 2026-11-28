@@ -1,0 +1,6 @@
+#!/usr/bin/env python3
+"""Local entry point; no shell/profile changes needed."""
+import sys
+sys.dont_write_bytecode = True
+from environment import main
+raise SystemExit(main())

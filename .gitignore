@@ -1,0 +1,10 @@
+adapters/private/
+adapters/backups/
+personal/review/
+projects/
+tasks/*
+!tasks/handoff-template.json
+tests/private/
+__pycache__/
+*.pyc
+.DS_Store

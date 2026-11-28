@@ -1,0 +1,508 @@
+{
+  "agent_exceptions": [
+    {
+      "adapter": "native Markdown import; preserve existing imports",
+      "agent": "claude",
+      "status": "required"
+    },
+    {
+      "adapter": "read instruction in native global AGENTS.md; model compliance unverified",
+      "agent": "codex",
+      "status": "required"
+    },
+    {
+      "adapter": "read instruction in native global AGENTS.md; preserve instruction patterns and permissions",
+      "agent": "opencode",
+      "status": "required"
+    },
+    {
+      "adapter": "deferred until installation and version are verified",
+      "agent": "antigravity",
+      "status": "unverified"
+    },
+    {
+      "adapter": "Blind replication of native hooks, permissions, plugins or account configuration is prohibited",
+      "agent": "all",
+      "status": "incompatible"
+    }
+  ],
+  "approved_primary_profiles": {
+    "claude": "claude",
+    "codex": "codex-acc-2",
+    "opencode": "opencode"
+  },
+  "cli_tools": [
+    {
+      "command": "python3",
+      "id": "python",
+      "minimum": "3.11 for tomllib",
+      "status": "required"
+    },
+    {
+      "command": "git",
+      "id": "git",
+      "status": "required"
+    },
+    {
+      "command": "rg",
+      "id": "search",
+      "status": "optional"
+    },
+    {
+      "command": "gh",
+      "id": "github",
+      "status": "optional"
+    },
+    {
+      "command": "node",
+      "id": "node",
+      "status": "optional"
+    },
+    {
+      "command": "npm",
+      "id": "npm",
+      "status": "optional"
+    },
+    {
+      "command": "pnpm",
+      "id": "pnpm",
+      "status": "optional"
+    },
+    {
+      "command": "maestro",
+      "id": "maestro",
+      "status": "optional"
+    },
+    {
+      "command": "adb",
+      "id": "adb",
+      "status": "optional"
+    },
+    {
+      "command": "emulator",
+      "id": "emulator",
+      "status": "optional"
+    },
+    {
+      "command": "docker",
+      "id": "docker",
+      "status": "optional"
+    },
+    {
+      "command": "xcodebuild",
+      "id": "xcode",
+      "status": "optional"
+    },
+    {
+      "command": "orca",
+      "id": "orca",
+      "status": "optional"
+    },
+    {
+      "command": "claude",
+      "id": "claude",
+      "status": "optional"
+    },
+    {
+      "command": "codex",
+      "id": "codex",
+      "status": "optional"
+    },
+    {
+      "command": "opencode",
+      "id": "opencode",
+      "status": "optional"
+    },
+    {
+      "command": "antigravity",
+      "id": "antigravity",
+      "status": "unverified"
+    }
+  ],
+  "identity_exclusions": [
+    "authentication",
+    "credentials",
+    "provider_routing",
+    "subscriptions",
+    "session_databases",
+    "usage_limits",
+    "model_selection"
+  ],
+  "mcp_definitions": {
+    "catalog": [
+      {
+        "id": "M-0649df1501d687f6",
+        "label": "git",
+        "status": "unverified",
+        "variants": [
+          {
+            "configured_enabled": true,
+            "executable": "uvx",
+            "profiles": [
+              "opencode"
+            ],
+            "transport": "local"
+          }
+        ]
+      },
+      {
+        "id": "M-12ace3cc6cc94119",
+        "label": "opaque server",
+        "status": "unverified",
+        "variants": [
+          {
+            "configured_enabled": true,
+            "executable": "custom or absent",
+            "profiles": [
+              "opencode"
+            ],
+            "transport": "remote"
+          }
+        ]
+      },
+      {
+        "id": "M-342f3f8d1ba2a08e",
+        "label": "opaque server",
+        "status": "unverified",
+        "variants": [
+          {
+            "configured_enabled": false,
+            "executable": "custom or absent",
+            "profiles": [
+              "codex",
+              "codex-acc-2",
+              "codex-acc-3",
+              "codex-acc-4",
+              "orca-slot-1",
+              "orca-slot-2",
+              "orca-slot-3",
+              "orca-slot-4",
+              "orca-runtime"
+            ],
+            "transport": "stdio"
+          }
+        ]
+      },
+      {
+        "id": "M-3539b9fc7a549244",
+        "label": "opaque server",
+        "status": "unverified",
+        "variants": [
+          {
+            "configured_enabled": true,
+            "executable": "custom or absent",
+            "profiles": [
+              "codex-acc-3",
+              "codex-acc-4",
+              "orca-runtime"
+            ],
+            "transport": "stdio"
+          }
+        ]
+      },
+      {
+        "id": "M-374303104576e385",
+        "label": "opaque server",
+        "status": "unverified",
+        "variants": [
+          {
+            "configured_enabled": true,
+            "executable": "custom or absent",
+            "profiles": [
+              "codex",
+              "codex-acc-3",
+              "codex-acc-4",
+              "orca-slot-1",
+              "orca-slot-2",
+              "orca-slot-3",
+              "orca-slot-4",
+              "orca-runtime"
+            ],
+            "transport": "URL"
+          }
+        ]
+      },
+      {
+        "id": "M-846e4369b37908a4",
+        "label": "opaque server",
+        "status": "unverified",
+        "variants": [
+          {
+            "configured_enabled": true,
+            "executable": "custom or absent",
+            "profiles": [
+              "codex",
+              "codex-acc-2",
+              "codex-acc-3",
+              "codex-acc-4",
+              "orca-slot-1",
+              "orca-slot-2",
+              "orca-slot-3",
+              "orca-slot-4",
+              "orca-runtime"
+            ],
+            "transport": "stdio"
+          }
+        ]
+      },
+      {
+        "id": "M-8bb77a3dda5eb670",
+        "label": "opaque server",
+        "status": "unverified",
+        "variants": [
+          {
+            "configured_enabled": true,
+            "executable": "custom or absent",
+            "profiles": [
+              "orca-slot-3"
+            ],
+            "transport": "URL"
+          }
+        ]
+      },
+      {
+        "id": "M-909b3e41fbcd57e8",
+        "label": "filesystem",
+        "status": "unverified",
+        "variants": [
+          {
+            "configured_enabled": true,
+            "executable": "npx",
+            "profiles": [
+              "opencode"
+            ],
+            "transport": "local"
+          }
+        ]
+      },
+      {
+        "id": "M-9d1c10c1c01e5864",
+        "label": "opaque server",
+        "status": "unverified",
+        "variants": [
+          {
+            "configured_enabled": true,
+            "executable": "custom or absent",
+            "profiles": [
+              "codex-acc-4"
+            ],
+            "transport": "stdio"
+          }
+        ]
+      },
+      {
+        "id": "M-aa56382a32f9e395",
+        "label": "context7",
+        "status": "unverified",
+        "variants": [
+          {
+            "configured_enabled": true,
+            "executable": "node",
+            "profiles": [
+              "codex",
+              "codex-acc-2",
+              "codex-acc-3",
+              "codex-acc-4",
+              "orca-slot-1",
+              "orca-slot-2",
+              "orca-slot-3",
+              "orca-slot-4",
+              "orca-runtime"
+            ],
+            "transport": "stdio"
+          },
+          {
+            "configured_enabled": true,
+            "executable": "custom or absent",
+            "profiles": [
+              "opencode"
+            ],
+            "transport": "remote"
+          }
+        ]
+      },
+      {
+        "id": "M-b439e36109406c1d",
+        "label": "opaque server",
+        "status": "unverified",
+        "variants": [
+          {
+            "configured_enabled": true,
+            "executable": "npx",
+            "profiles": [
+              "opencode"
+            ],
+            "transport": "local"
+          }
+        ]
+      },
+      {
+        "id": "M-ced7aba9068759db",
+        "label": "fetch",
+        "status": "unverified",
+        "variants": [
+          {
+            "configured_enabled": true,
+            "executable": "uvx",
+            "profiles": [
+              "opencode"
+            ],
+            "transport": "local"
+          }
+        ]
+      },
+      {
+        "id": "M-d56477cfcd58a0dd",
+        "label": "opaque server",
+        "status": "unverified",
+        "variants": [
+          {
+            "configured_enabled": true,
+            "executable": "custom or absent",
+            "profiles": [
+              "codex",
+              "codex-acc-2",
+              "codex-acc-3",
+              "codex-acc-4",
+              "orca-slot-1",
+              "orca-slot-2",
+              "orca-slot-3",
+              "orca-slot-4",
+              "orca-runtime"
+            ],
+            "transport": "URL"
+          }
+        ]
+      },
+      {
+        "id": "M-e38694e87fe0f924",
+        "label": "memory",
+        "status": "unverified",
+        "variants": [
+          {
+            "configured_enabled": true,
+            "executable": "npx",
+            "profiles": [
+              "opencode"
+            ],
+            "transport": "local"
+          }
+        ]
+      }
+    ],
+    "policy": "Discovery catalog only. Existing profile definitions stay authoritative; never copy credentials, args, URLs or environment values. No service is enabled by sync.",
+    "status": "unverified"
+  },
+  "portable_skills": {
+    "approved": [],
+    "policy": "Existing definitions remain installed. No skill is approved for automatic cross-agent registration yet. Shared workflows are Markdown procedures, not asserted native skills.",
+    "status": "unverified"
+  },
+  "profile_exceptions": [
+    {
+      "profiles": [
+        "codex",
+        "orca-slot-1",
+        "orca-slot-2",
+        "orca-slot-3",
+        "orca-slot-4",
+        "orca-runtime"
+      ],
+      "reason": "Shared instruction target; activation affects six namespaces and requires owner rollout approval",
+      "status": "unverified"
+    },
+    {
+      "profiles": [
+        "claude-acc-1",
+        "claude-acc-2",
+        "codex-acc-3",
+        "codex-acc-4"
+      ],
+      "reason": "Staged only; activation requires owner rollout approval and primary runtime validation",
+      "status": "optional"
+    }
+  ],
+  "purpose": "Shared engineering capabilities independent of account identity",
+  "rollout": {
+    "additional_profile_approval": null,
+    "runtime_validation": "pending owner approval for model calls",
+    "scope": "three existing primary profiles only"
+  },
+  "schema_version": 1,
+  "shared_context": [
+    {
+      "id": "bootstrap",
+      "loading": "native adapter entry point",
+      "path": "AGENTS.md",
+      "status": "required"
+    },
+    {
+      "id": "preferences",
+      "loading": "at task start; current user and repository scope apply",
+      "path": "personal/confirmed.md",
+      "status": "required"
+    },
+    {
+      "id": "standards-index",
+      "loading": "on demand; no unconfirmed PR or commit style",
+      "path": "standards/README.md",
+      "status": "required"
+    }
+  ],
+  "status_values": [
+    "required",
+    "optional",
+    "incompatible",
+    "unverified"
+  ],
+  "verification": [
+    {
+      "id": "deterministic-foundation-tests",
+      "path": "tests/test_foundation.py",
+      "status": "required"
+    },
+    {
+      "id": "deterministic-parity-tests",
+      "path": "tests/test_environment.py",
+      "status": "required"
+    },
+    {
+      "execution": "owner approval required before quota use",
+      "id": "agent-runtime-smoke",
+      "path": "tests/runtime-smoke.md",
+      "status": "unverified"
+    },
+    {
+      "execution": "repository-specific authorized checks; never infer task success from command exit alone",
+      "id": "project-checks",
+      "status": "optional"
+    }
+  ],
+  "workflows": [
+    {
+      "id": "context-discovery",
+      "path": "workflows/context-discovery.md",
+      "status": "required"
+    },
+    {
+      "id": "pr-preparation",
+      "path": "workflows/pr-preparation.md",
+      "status": "required"
+    },
+    {
+      "id": "verification",
+      "path": "workflows/verification.md",
+      "status": "required"
+    },
+    {
+      "id": "handoff",
+      "path": "workflows/handoff.md",
+      "status": "required"
+    },
+    {
+      "id": "preference-proposals",
+      "path": "workflows/preference-proposals.md",
+      "status": "required"
+    }
+  ]
+}
