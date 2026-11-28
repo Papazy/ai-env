@@ -1,5 +1,7 @@
 # Personalization consolidation
 
+Historical consolidation snapshot. The owner subsequently resolved the four decisions and confirmed six preferences in [Confirmed personalization update](confirmed_personalization_update.md). The topic IDs and pending language below describe that earlier review, not the current approval state. New PREF-05/PREF-06 mean universal writing/UI; the old verification/continuity topic IDs remain in the legacy review namespace. Historical measurements and source-candidate statuses are preserved.
+
 Evidence AV-P1 is the original pending queue; AV-P2 is a new local-only line/group index with source hashes. All 737 candidate references were recovered from their authorized local sources with zero hash or line-recovery failures. No confidential source text was sent to a model.
 
 ## Reduction and scope

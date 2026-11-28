@@ -22,7 +22,7 @@ No native instruction block or approved pilot write target was changed. The exis
 ## Deliverables and current gates
 
 - runtime_validation.md: three launches, native usage, observed Codex behavior, two access blockers and untested cases.
-- personalization_consolidation.md: 737 labels reduced to 346 distinct lines; four pending owner decisions, without promoting project memory globally.
+- personalization_consolidation.md: historical reduction of 737 labels to 346 distinct lines. The four decisions were subsequently resolved by the owner's confirmed personalization update; historical project memory was not promoted globally.
 - shared_capability_proposal.md: reuse native tools; optional thin skill aliases and Context7 snippets staged only.
 - profile_rollout_plan.md: exact additional instruction changes for five physical targets affecting ten namespaces; approval pending.
 
@@ -34,6 +34,6 @@ The skill creator's bundled validator failed to import its PyYAML dependency; no
 
 Use the existing Codex account-2 profile in the intended repository. Its pilot adapter points to the canonical seven goals and five workflows. Ask naturally for PR preparation, appropriate verification or a handoff; the observed fixture demonstrates that those procedures can be found and used without pasting them into the task prompt. This is one observed task, not evidence of universal reliability or model superiority.
 
-Router connectivity and selected claude1 authentication were confirmed. A runner directory-selection defect was corrected and verified against OpenCode's native session metadata. The corrected run passed the two fixture assertions, then auto-rejected canonical external-directory access and produced no final draft. Claude1 had three Read/Bash denials. Native interactive approval was not tested. A new permission or native-loading decision and a new launch budget are required to proceed; do not blanket-allow private ai-env state. The temporary claude1 bootstrap and synthetic registry mappings were restored. For personalization, personal/review/owner_review.md still contains four decisions. Broader activation remains unapproved.
+Router connectivity and selected claude1 authentication were confirmed. A runner directory-selection defect was corrected and verified against OpenCode's native session metadata. The corrected run passed the two fixture assertions, then auto-rejected canonical external-directory access and produced no final draft. Claude1 had three Read/Bash denials. Native interactive approval was not tested. A new permission or native-loading decision and a new launch budget are required to proceed; do not blanket-allow private ai-env state. The temporary claude1 bootstrap and synthetic registry mappings were restored. Personalization preferences are now directly confirmed; see confirmed_personalization_update.md and the resolved private owner review. Broader activation remains unapproved.
 
 Private evidence references AV-R1/R2, AV-P1/P2, AV-C1/C2, AV-L1 and AV-T1 resolve locally. Share these sanitized reports; keep source excerpts, native raw logs, local paths, registry mappings, backups and recovery journals local.

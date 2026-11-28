@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "approval_id": "OWNER-PERSONALIZATION-2026-11-28",
+  "source": "Direct owner message: ai-env — Confirmed Personalization Update",
+  "date": "2026-11-28",
+  "authorship": "owner",
+  "confidence": "high: explicit confirmation",
+  "scope": "personal defaults across projects, subject to current task, applicable repository requirements and security controls",
+  "confirmed": [
+    {"id": "PREF-01", "topic": "concise, natural and professional pull request writing", "status": "owner_confirmed", "standard": "standards/pr-writing.md"},
+    {"id": "PREF-02", "topic": "repository commit convention, otherwise concise descriptive message", "status": "owner_confirmed"},
+    {"id": "PREF-03", "topic": "Indonesian conversation; English technical artifacts unless task or repository requires otherwise", "status": "owner_confirmed"},
+    {"id": "PREF-04", "topic": "proportional investigation before fixes for ambiguous failures", "status": "owner_confirmed"},
+    {"id": "PREF-05", "topic": "universal natural, professional, clear and evidence-based writing", "status": "owner_confirmed", "standard": "standards/writing.md"},
+    {"id": "PREF-06", "topic": "product-specific UI identity and deliberate practical design defaults", "status": "owner_confirmed", "standard": "standards/ui-design.md"}
+  ],
+  "implementation_details": [
+    {"id": "PR-REFERENCE-OBSERVATIONS", "status": "descriptive_evidence", "basis": "three owner-selected references processed locally", "limits": "bug-fix examples; observed lengths and formatting are not universal requirements", "private_source_map": "local only; not included in this repository"},
+    {"id": "UI-APPLICATION-GUIDANCE", "status": "proposed", "basis": "practical application of confirmed PREF-06 priorities", "limits": "not a mandatory aesthetic or owner-approved project design"}
+  ],
+  "legacy_review": {
+    "namespace": "legacy-personalization-review",
+    "note": "The older six review topics used PREF-05 for verification and PREF-06 for continuity. Those are not the new universal-writing and UI preferences. Original historical candidates retain their scope and pending status; they were not bulk-approved."
+  },
+  "privacy": "Employer examples, exact reference URLs, titles, descriptions, repository identifiers and private source evidence remain local."
+}

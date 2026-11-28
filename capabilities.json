@@ -193,6 +193,30 @@
       "loading": "on demand; no unconfirmed PR or commit style",
       "path": "standards/README.md",
       "status": "required"
+    },
+    {
+      "id": "personalization-approval",
+      "loading": "provenance metadata on demand; no private source map",
+      "path": "personal/approvals.json",
+      "status": "required"
+    },
+    {
+      "id": "writing-standard",
+      "loading": "on demand for substantial writing",
+      "path": "standards/writing.md",
+      "status": "required"
+    },
+    {
+      "id": "PR-writing-standard",
+      "loading": "on demand for pull request preparation",
+      "path": "standards/pr-writing.md",
+      "status": "required"
+    },
+    {
+      "id": "UI-design-standard",
+      "loading": "on demand for UI work; practical application details remain proposed",
+      "path": "standards/ui-design.md",
+      "status": "required"
     }
   ],
   "status_values": [
