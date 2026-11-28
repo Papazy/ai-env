@@ -142,9 +142,9 @@
     "executor": "bin/rollout.py",
     "permission_changes": [],
     "private_plan_directory": "adapters/private/native-rollout",
-    "runtime": "unverified; no new model quota approved",
+    "runtime": "Claude1 and OpenCode loaded exact generated ai-env-pr body without canonical file-tool reads; other workflows/profiles unverified",
     "source_generator": "bin/native_context.py",
-    "status": "owner approved and active; native runtime verification pending"
+    "status": "owner approved and active; targeted native loading demonstrated"
   },
   "portable_skills": {
     "approved": [],
@@ -160,7 +160,7 @@
       ],
       "configuration": "active",
       "plan_id": "16146cc6ad7f1d45667ea2aa4a068cf45ac18f01a8047c42afeda2df6d8dca1a",
-      "runtime": "unverified"
+      "runtime": "ai-env-pr native tool/body verified on Claude1/OpenCode; other workflow execution unverified"
     },
     "policy": "The exact native plan approves and installs the seven generated skills. The legacy-manager approved list stays empty; its mutations are blocked while the native transaction is active. No provider, permission or MCP installation is synchronized.",
     "proposed": [
@@ -172,7 +172,7 @@
       "ai-env-writing",
       "ai-env-ui"
     ],
-    "status": "native configuration active; runtime unverified"
+    "status": "native configuration active; ai-env-pr loading observed on Claude1/OpenCode"
   },
   "profile_exceptions": [
     {

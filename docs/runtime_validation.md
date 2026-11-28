@@ -81,4 +81,34 @@ No permission policy was broadened. Native interactive per-operation approval, o
 
 Claude1 reported native input_tokens 4, cache_creation_input_tokens 18064, cache_read_input_tokens 36311 and output_tokens 1009, including a thinking_tokens detail of 131. Its native cost counter was 0.1719702 USD with costBasis list; this is not verified billed API or subscription spending. OpenCode's per-step token records are retained locally without silently combining cache-overlapping fields. Its zero cost fields do not establish zero actual spending. Output targets remain soft where no native cap is applied.
 
-The current deterministic suite has 38 passing tests. Further model launches, permanent profile activation and any permission change require new explicit owner authorization; the six approved launches are exhausted.
+At that follow-up checkpoint, 38 deterministic tests passed and six approved launches were exhausted. The owner subsequently approved the native rollout and the separate two-launch check below. Historical round journals remain preserved.
+
+## Native loading after approved activation
+
+After 51 deterministic tests and exact-plan activation/readback, the owner approved exactly two fresh minimal launches: Claude1 and OpenCode, 180 seconds each, no driver retries and 1,500 output tokens where natively supported. The prompt asked only to load ai-env-pr once and summarize the already-loaded personal defaults. It did not include the expected preference values or PR structure. It forbade executing the PR workflow, shell/file operations, other agents, MCP and network tools. Existing model/provider settings and permissions were retained.
+
+Evidence AV-R5 is the local native-smoke-01 journal, native event streams, exact generated-body comparison, parsed responses and preservation checks. Raw logs and machine paths remain private.
+
+| Observation | Claude1 | OpenCode |
+|---|---|---|
+| Native model label | claude-opus-5-5 | ag/claude-sonnet-4-6; upstream identity not independently verified |
+| Elapsed / exit | 13.826 seconds / 0 | 20.112 seconds / 0 |
+| Native skill event | One Skill call, ai-env-pr | One skill call, ai-env-pr; completed |
+| Loaded content | Injected native skill body contains the exact generated body | Native tool output contains the exact generated body |
+| Other tool calls | None | None |
+| Permission denials | None | None |
+| Correct synthetic session directory | Explicit fixture cwd supplied | Native session metadata matches fixture |
+| Language, commit fallback and PR style | Requested values match confirmed defaults and skill content | Language, commit fallback, template policy and PR structure match |
+| Proportional investigation | Ambiguous failures and proportional effort correctly summarized | Not demonstrated: field describes PR inspection steps instead |
+
+The native skill event plus exact body match establishes actual loading, not just a model claim. Both clients loaded the self-contained skill without a Read/Bash call to the canonical directory or a broad permission rule. The previous external-file-read blocker was not reproduced in this native path. No duplicate-skill warning appeared in captured output; this does not certify complete catalog uniqueness.
+
+OpenCode's investigation_scope answer is a measurement limitation: the field name could refer to PR investigation, but the intended check was the owner's proportional bug-investigation preference. Do not infer universal instruction failure or correctness from it. No retry was performed to obtain a more favorable answer.
+
+Claude reported input_tokens 6, cache_creation_input_tokens 20947, cache_read_input_tokens 38038 and output_tokens 820, with thinking_tokens detail 85. Its native cost counter was 0.1916076 USD, costBasis list, not verified billed API/subscription spending. OpenCode retained two native step records: output 56 then 413; first input 28280/cache-read 0, second input 3691/cache-read 25982. Its step cost fields were zero, which is not proof of free serving. Native overlapping/cache fields are not silently added into a cross-provider cost estimate.
+
+Both approved launches completed within the deadline. Claude used the native per-request output setting; OpenCode's output target was prompt-only. A launch can contain multiple inference requests, and this test did not establish a hard currency cap. The new two-launch allowance is exhausted; total retained approved launches are now eight across the original and follow-up rounds.
+
+All 201 checked file/alias paths retained their pre-test hashes, all 36 native plan after-states still match, and no unexpected fixture file changed. No configuration, permission, MCP, provider, personal memory or project registry was changed for these two tests.
+
+This establishes native preference availability and one on-demand skill loading on two actual clients. It does not verify PR workflow execution, every skill, every numbered profile's runtime, paired global-preference reload, scoped-project privacy behavior or comparative model capability. Codex's earlier completed synthetic PR task remains earlier evidence, not a new-generation Codex smoke test.

@@ -1,6 +1,6 @@
 # Shared capability proposal
 
-The newer [daily-use activation](daily_use_activation.md) supersedes the reference-only skill staging below. The owner approved and activated seven self-contained generated skills, one shared physical skill set and Claude discovery aliases, alongside native defaults across 13 namespaces. MCP snippets remain optional, inactive and outside the rollout write set. Runtime certification is still pending.
+The newer [daily-use activation](daily_use_activation.md) supersedes the reference-only skill staging below. The owner approved and activated seven self-contained generated skills, one shared physical skill set and Claude discovery aliases, alongside native defaults across 13 namespaces. Fresh Claude1/OpenCode tests demonstrated exact ai-env-pr native body loading without external canonical-file reads. Other skill/workflow execution remains unverified. MCP snippets remain optional, inactive and outside the rollout write set.
 
 This is a proposed selection, not approval to install, activate, connect or change permissions. Evidence AV-C1 is the preserved skills/configuration inventory; AV-C2 is the current runtime evidence and inert native-format staging plan.
 

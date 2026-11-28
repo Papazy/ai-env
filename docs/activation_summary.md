@@ -1,5 +1,7 @@
 # Foundation activation summary
 
+Current status update: the owner approved native activation across 13 namespaces and two fresh focused launches. Claude1 and OpenCode each loaded the exact generated ai-env-pr body through a native skill tool, without canonical-directory tool reads or permission denials. This supersedes the earlier loading blocker below for that native path. OpenCode's proportional-investigation summary is still unverified; other skills/workflow execution and all-account runtime parity were not tested. See [runtime validation](runtime_validation.md) and [daily-use activation](daily_use_activation.md). Earlier observations below remain historical evidence.
+
 The foundation has a complete observed synthetic PR/verification/handoff result on Codex account-2. Follow-up tests confirmed that OpenCode now connects through the owner-restored router and claude1 is authenticated. Cross-agent consistency is still incomplete: both headless clients denied canonical-context access. No permission policy was relaxed to hide those results.
 
 ## Implemented corrections
