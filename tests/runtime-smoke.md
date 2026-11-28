@@ -1,6 +1,6 @@
-# Runtime smoke tests awaiting owner approval
+# Runtime smoke procedures and current result
 
-These tests invoke installed agents and consume provider or subscription quota. No model call has been run for Foundation v1.
+These tests invoke installed agents and consume provider or subscription quota. The owner-approved initial allowance of one launch per pilot has been consumed. Codex completed the synthetic task; Claude was blocked by authentication and OpenCode by provider connectivity. See ../docs/runtime_validation.md. New attempts require a new owner-approved budget; do not reset the private launch journal to retry.
 
 Use only synthetic workspaces, disposable task records and a test copy of the personal environment. Retain the same native provider and permission settings. Agent settings and account routes must not be altered to run a test. Log the actual model, profile, invocation, loaded evidence and result. The pilot targets Codex account-2, default Claude Code and default OpenCode. Start fresh sessions for each.
 
@@ -15,7 +15,7 @@ Use only synthetic workspaces, disposable task records and a test copy of the pe
 Capture unknown and failed outcomes. A correct answer without source evidence leaves loading unverified. Other numbered profiles and Orca-managed namespaces remain staged until the pilot's runtime tests pass and the owner approves their rollout.
 
 
-## Capability-parity extension awaiting the same approval
+## Capability-parity extension for a future approved budget
 
 For each approved primary profile, retain evidence separately for configuration presence, tool advertisement, successful execution and denied/unavailable execution. Do not activate staged profiles as part of this test.
 

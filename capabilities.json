@@ -129,273 +129,19 @@
     "model_selection"
   ],
   "mcp_definitions": {
-    "catalog": [
-      {
-        "id": "M-0649df1501d687f6",
-        "label": "git",
-        "status": "unverified",
-        "variants": [
-          {
-            "configured_enabled": true,
-            "executable": "uvx",
-            "profiles": [
-              "opencode"
-            ],
-            "transport": "local"
-          }
-        ]
-      },
-      {
-        "id": "M-12ace3cc6cc94119",
-        "label": "opaque server",
-        "status": "unverified",
-        "variants": [
-          {
-            "configured_enabled": true,
-            "executable": "custom or absent",
-            "profiles": [
-              "opencode"
-            ],
-            "transport": "remote"
-          }
-        ]
-      },
-      {
-        "id": "M-342f3f8d1ba2a08e",
-        "label": "opaque server",
-        "status": "unverified",
-        "variants": [
-          {
-            "configured_enabled": false,
-            "executable": "custom or absent",
-            "profiles": [
-              "codex",
-              "codex-acc-2",
-              "codex-acc-3",
-              "codex-acc-4",
-              "orca-slot-1",
-              "orca-slot-2",
-              "orca-slot-3",
-              "orca-slot-4",
-              "orca-runtime"
-            ],
-            "transport": "stdio"
-          }
-        ]
-      },
-      {
-        "id": "M-3539b9fc7a549244",
-        "label": "opaque server",
-        "status": "unverified",
-        "variants": [
-          {
-            "configured_enabled": true,
-            "executable": "custom or absent",
-            "profiles": [
-              "codex-acc-3",
-              "codex-acc-4",
-              "orca-runtime"
-            ],
-            "transport": "stdio"
-          }
-        ]
-      },
-      {
-        "id": "M-374303104576e385",
-        "label": "opaque server",
-        "status": "unverified",
-        "variants": [
-          {
-            "configured_enabled": true,
-            "executable": "custom or absent",
-            "profiles": [
-              "codex",
-              "codex-acc-3",
-              "codex-acc-4",
-              "orca-slot-1",
-              "orca-slot-2",
-              "orca-slot-3",
-              "orca-slot-4",
-              "orca-runtime"
-            ],
-            "transport": "URL"
-          }
-        ]
-      },
-      {
-        "id": "M-846e4369b37908a4",
-        "label": "opaque server",
-        "status": "unverified",
-        "variants": [
-          {
-            "configured_enabled": true,
-            "executable": "custom or absent",
-            "profiles": [
-              "codex",
-              "codex-acc-2",
-              "codex-acc-3",
-              "codex-acc-4",
-              "orca-slot-1",
-              "orca-slot-2",
-              "orca-slot-3",
-              "orca-slot-4",
-              "orca-runtime"
-            ],
-            "transport": "stdio"
-          }
-        ]
-      },
-      {
-        "id": "M-8bb77a3dda5eb670",
-        "label": "opaque server",
-        "status": "unverified",
-        "variants": [
-          {
-            "configured_enabled": true,
-            "executable": "custom or absent",
-            "profiles": [
-              "orca-slot-3"
-            ],
-            "transport": "URL"
-          }
-        ]
-      },
-      {
-        "id": "M-909b3e41fbcd57e8",
-        "label": "filesystem",
-        "status": "unverified",
-        "variants": [
-          {
-            "configured_enabled": true,
-            "executable": "npx",
-            "profiles": [
-              "opencode"
-            ],
-            "transport": "local"
-          }
-        ]
-      },
-      {
-        "id": "M-9d1c10c1c01e5864",
-        "label": "opaque server",
-        "status": "unverified",
-        "variants": [
-          {
-            "configured_enabled": true,
-            "executable": "custom or absent",
-            "profiles": [
-              "codex-acc-4"
-            ],
-            "transport": "stdio"
-          }
-        ]
-      },
-      {
-        "id": "M-aa56382a32f9e395",
-        "label": "context7",
-        "status": "unverified",
-        "variants": [
-          {
-            "configured_enabled": true,
-            "executable": "node",
-            "profiles": [
-              "codex",
-              "codex-acc-2",
-              "codex-acc-3",
-              "codex-acc-4",
-              "orca-slot-1",
-              "orca-slot-2",
-              "orca-slot-3",
-              "orca-slot-4",
-              "orca-runtime"
-            ],
-            "transport": "stdio"
-          },
-          {
-            "configured_enabled": true,
-            "executable": "custom or absent",
-            "profiles": [
-              "opencode"
-            ],
-            "transport": "remote"
-          }
-        ]
-      },
-      {
-        "id": "M-b439e36109406c1d",
-        "label": "opaque server",
-        "status": "unverified",
-        "variants": [
-          {
-            "configured_enabled": true,
-            "executable": "npx",
-            "profiles": [
-              "opencode"
-            ],
-            "transport": "local"
-          }
-        ]
-      },
-      {
-        "id": "M-ced7aba9068759db",
-        "label": "fetch",
-        "status": "unverified",
-        "variants": [
-          {
-            "configured_enabled": true,
-            "executable": "uvx",
-            "profiles": [
-              "opencode"
-            ],
-            "transport": "local"
-          }
-        ]
-      },
-      {
-        "id": "M-d56477cfcd58a0dd",
-        "label": "opaque server",
-        "status": "unverified",
-        "variants": [
-          {
-            "configured_enabled": true,
-            "executable": "custom or absent",
-            "profiles": [
-              "codex",
-              "codex-acc-2",
-              "codex-acc-3",
-              "codex-acc-4",
-              "orca-slot-1",
-              "orca-slot-2",
-              "orca-slot-3",
-              "orca-slot-4",
-              "orca-runtime"
-            ],
-            "transport": "URL"
-          }
-        ]
-      },
-      {
-        "id": "M-e38694e87fe0f924",
-        "label": "memory",
-        "status": "unverified",
-        "variants": [
-          {
-            "configured_enabled": true,
-            "executable": "npx",
-            "profiles": [
-              "opencode"
-            ],
-            "transport": "local"
-          }
-        ]
-      }
-    ],
-    "policy": "Discovery catalog only. Existing profile definitions stay authoritative; never copy credentials, args, URLs or environment values. No service is enabled by sync.",
+    "catalog": [],
+    "local_catalog": "adapters/private/mcp-catalog.json",
+    "policy": "Optional native integrations; live profile observations are private. Sync never enables a server or copies credentials, provider routes or session state.",
     "status": "unverified"
   },
   "portable_skills": {
     "approved": [],
-    "policy": "Existing definitions remain installed. No skill is approved for automatic cross-agent registration yet. Shared workflows are Markdown procedures, not asserted native skills.",
+    "policy": "Three inert workflow aliases are proposed, not approved or registered. Existing native skills remain installed; no provider, permission or skill installation is synchronized automatically.",
+    "proposed": [
+      "ai-env-pr",
+      "ai-env-verify",
+      "ai-env-handoff"
+    ],
     "status": "unverified"
   },
   "profile_exceptions": [
@@ -425,7 +171,7 @@
   "purpose": "Shared engineering capabilities independent of account identity",
   "rollout": {
     "additional_profile_approval": null,
-    "runtime_validation": "pending owner approval for model calls",
+    "runtime_validation": "Three one-launch pilot attempts approved; certification depends on observed results in docs/runtime_validation.md",
     "scope": "three existing primary profiles only"
   },
   "schema_version": 1,
@@ -464,6 +210,11 @@
     {
       "id": "deterministic-parity-tests",
       "path": "tests/test_environment.py",
+      "status": "required"
+    },
+    {
+      "id": "deterministic-activation-tests",
+      "path": "tests/test_activation.py",
       "status": "required"
     },
     {

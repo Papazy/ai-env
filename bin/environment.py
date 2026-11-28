@@ -4,7 +4,6 @@ import argparse
 import fcntl
 import json
 import os
-import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -48,21 +47,11 @@ def expectations(root, home):
     state = active(root)
     if not state:
         return dict(phase='not applied', checks=[], valid=False)
+    adapters.validate_plan(state,root,home)
     checks = []
-    expected = {str(home/relative):agent for agent,relative in adapters.TARGETS.items()}
-    # Verify every journal target before delegating mutations. A corrupted journal
-    # must never widen the manager's write set.
-    if state.get('home') != str(home) or len(state.get('entries', [])) != 3:
-        raise ValueError('Unexpected transaction scope')
-    if not re.fullmatch('[a-f0-9]{32}', state.get('id', '')):
-        raise ValueError('Unexpected transaction identifier')
-    if {r['target']:r['agent'] for r in state['entries']} != expected:
-        raise ValueError('Transaction contains a target outside the approved pilots')
     for row in state['entries']:
         target = Path(row['target'])
         backup = Path(row['backup'])
-        if backup.resolve().parent != (root/'adapters/backups'/state['id']).resolve():
-            raise ValueError('Unexpected backup location')
         try:
             adapters.safe_target(target)
             before = backup.read_bytes()
@@ -185,7 +174,16 @@ def collect(root, home, manifest, environ=None):
                     manifest_sha256=scanner.digest((root/'capabilities.json').read_bytes()),
                     primary=expectation, canonical=canonical_files(root, manifest))
     snapshot['staging'] = stage_plan(root, home, snapshot)
-    snapshot['findings'] = diff(snapshot, manifest, expectation)
+    # Live observations belong to ignored local state, not the public manifest.
+    comparison_manifest = json.loads(json.dumps(manifest))
+    local_catalog = manifest['mcp_definitions'].get('local_catalog')
+    if local_catalog:
+        path=(root/local_catalog).resolve()
+        if not path.is_relative_to((root/'adapters/private').resolve()):
+            raise ValueError('MCP observation catalog must stay private')
+        if path.is_file():
+            comparison_manifest['mcp_definitions']['catalog']=json.loads(path.read_text())
+    snapshot['findings'] = diff(snapshot, comparison_manifest, expectation)
     for item in snapshot['canonical']:
         if item['status']=='required' and not item['present']:
             snapshot['findings'].append(dict(dimension='manifest capability', classification='unresolved', capability=item['id'], observation='required canonical file missing'))
@@ -219,7 +217,7 @@ def doctor(snapshot):
         warnings.extend(profile['id']+': '+message for message in profile['skill_scan_errors'])
     if any(f['classification']=='unexplained drift' for f in snapshot['findings']):
         errors.append('unexpected managed adapter presence; owner review required')
-    warnings += ['agent-runtime parity unverified; quota-consuming tests await owner approval',
+    warnings += ['agent-runtime parity not certified; consult runtime evidence rather than this file check',
                  'portable native skill registrations and MCP connections are not certified',
                  'staged profile activation intentionally withheld']
     return dict(errors=errors, warnings=warnings, passed=not errors)
@@ -275,24 +273,26 @@ def main():
         parser.error('--record is for read-only status, doctor, diff or verify')
     home = Path.home().absolute()
     try:
+        # Recovery must work even if the manifest or an optional profile is broken.
+        # Direct adapters.rollback performs the same scope/hash/backup validation.
+        if args.action=='rollback':
+            state=active(ROOT)
+            if not state or args.dry_run:
+                result=adapters.rollback(ROOT,home,args.dry_run)
+            else:
+                with (ROOT/'adapters/private/apply.lock').open('a') as lock:
+                    fcntl.flock(lock.fileno(),fcntl.LOCK_EX)
+                    result=adapters.rollback(ROOT,home)
+            print(json.dumps(result,indent=2))
+            return 0
         manifest = load_manifest(ROOT)
         snapshot = collect(ROOT, home, manifest)
         health = doctor(snapshot)
         if args.record:
+            (ROOT/'adapters/private').mkdir(parents=True,exist_ok=True,mode=0o700)
             adapters.save(ROOT/'adapters/private/parity-snapshot.json', snapshot)
         if args.action=='sync':
             result = sync(ROOT, home, manifest, snapshot, args.dry_run)
-        elif args.action=='rollback':
-            if active(ROOT) and not snapshot['primary']['valid']:
-                raise ValueError('Primary transaction integrity invalid; review before rollback')
-            if args.dry_run:
-                result = adapters.rollback(ROOT, home, True)
-            else:
-                with (ROOT/'adapters/private/apply.lock').open('a') as lock:
-                    fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
-                    if not expectations(ROOT, home)['valid']:
-                        raise ValueError('Transaction changed before rollback')
-                    result = adapters.rollback(ROOT, home)
         elif args.action=='doctor':
             result = health
         elif args.action=='diff':
@@ -302,14 +302,15 @@ def main():
                           managed_entry_points=sum(i.get('managed_complete',False) for i in p['instructions']), runtime=p['runtime']) for p in snapshot['profiles']],
                           primary=snapshot['primary'], health=health,
                           canonical_capabilities=len(snapshot['canonical']),
-                          runtime_validation='not executed', model_calls=0)
+                          runtime_validation='not assessed by this command; see runtime report', model_calls=0)
         print(json.dumps(result, indent=2))
         if args.action in ('doctor','verify') and not health['passed']:
             return 1
         return 0
     except (OSError, ValueError, KeyError, TypeError) as error:
         # Exceptions can contain source paths/values. Keep terminal output bounded.
-        print(json.dumps(dict(action=args.action, error=type(error).__name__, message='Operation refused; inspect local state and deterministic tests. No wider synchronization attempted.')))
+        detail=str(error) if isinstance(error,ValueError) and not isinstance(error,json.JSONDecodeError) else 'Inspect local configuration structure and deterministic tests.'
+        print(json.dumps(dict(action=args.action, error=type(error).__name__, message='Operation refused: '+detail)))
         return 2
 
 

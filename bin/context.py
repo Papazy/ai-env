@@ -7,8 +7,17 @@ def project_context(root,workspace):
     workspace=Path(workspace).resolve()
     matches=[]
     registry=root/'projects/registry.json'
-    for entry in json.loads(registry.read_text()) if registry.is_file() else []:
-        target=Path(entry['workspace']).expanduser().resolve()
+    entries=json.loads(registry.read_text()) if registry.is_file() else []
+    if not isinstance(entries,list):raise ValueError('Project registry must be a list')
+    seen=set()
+    for entry in entries:
+        if not isinstance(entry,dict) or not isinstance(entry.get('workspace'),str) or not entry['workspace'].strip():raise ValueError('Project workspace must be a nonempty absolute path')
+        target=Path(entry['workspace']).expanduser()
+        if not target.is_absolute():raise ValueError('Project workspace must be absolute')
+        target=target.resolve()
+        if target in seen:raise ValueError('Duplicate workspace mappings require review')
+        seen.add(target)
+        if not isinstance(entry.get('context'),list) or not all(isinstance(x,str) and x.strip() for x in entry['context']):raise ValueError('Project context must be a list of nonempty paths')
         if workspace==target or workspace.is_relative_to(target):
             matches.append((len(target.parts),entry))
     if not matches:return []
@@ -25,9 +34,10 @@ def validate_handoff(row):
         if not isinstance(row.get(field),str) or not row[field].strip():raise ValueError('Missing '+field)
     for field in ('constraints','evidence','failed_approaches','acceptance_criteria','verification','remaining_work','authorization_boundaries'):
         if not isinstance(row.get(field),list):raise ValueError('Missing list '+field)
-    if not row['acceptance_criteria']:raise ValueError('Acceptance criteria are required')
+    if not row['acceptance_criteria'] or not all(isinstance(x,str) and x.strip() for x in row['acceptance_criteria']):raise ValueError('Nonempty acceptance criteria are required')
     if row.get('sensitivity') not in ('restricted','personal','shareable'):raise ValueError('Unknown sensitivity')
     for check in row['verification']:
+        if not isinstance(check,dict):raise ValueError('Verification check must be an object')
         if check.get('execution') not in ('executed','skipped','unknown') or check.get('result') not in ('passed','failed','unknown'):raise ValueError('Invalid verification state')
         if check['execution']!='executed' and check['result']!='unknown':raise ValueError('Unexecuted check cannot have a pass/fail result')
         if check['execution']=='skipped' and not check.get('reason'):raise ValueError('Skipped check needs a reason')

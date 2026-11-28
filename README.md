@@ -12,7 +12,7 @@ A deterministic discovery helper is available as python3 ~/ai-env/bin/context.py
 
 ## Activation and rollback
 
-The initial primary profiles are Codex account-2, default Claude Code, and default OpenCode. The default Codex file is shared through four Orca namespaces, so it is staged for later rollout. Selecting account-2 for the pilot avoids changing those shared namespaces. No account is switched by applying an adapter.
+The initial primary profiles are Codex account-2, default Claude Code, and default OpenCode. Codex default, Orca runtime and four Orca-managed slots share one instruction file: six namespaces in total. Selecting account-2 for the pilot avoids changing that shared target. No account is switched by applying an adapter.
 
 Run python3 ~/ai-env/bin/adapters.py apply --dry-run to inspect the primary-profile plan, then use apply to append missing adapters. A second apply is a no-op. Start a fresh agent session after activation. Claude uses its native file import. Codex and OpenCode use a concise read instruction in their existing global instruction files.
 
@@ -24,9 +24,9 @@ Apply changes only the three instruction files in the approved primary target ma
 
 Personal defaults are owner-approved only when an approval reference is recorded. Candidate instruction and memory conventions are indexed in adapters/private/review.jsonl with source references, confidence and pending status. Project-memory bodies are not copied into global context.
 
-The tasks/ and projects/ directories are excluded from version-control proposals by default. Their permissions and explicit retrieval prevent accidental default injection; this is not an access-control sandbox against an agent already authorized to read the home directory. Use the host's existing permissions and the current task's privacy scope.
+Task records and project registries are excluded from version control; only the empty handoff template is tracked. Explicit retrieval limits default injection; this is not an access-control sandbox against an agent already authorized to read the home directory. Use the host's existing permissions and the current task's privacy scope.
 
-Run python3 ~/ai-env/tests/test_foundation.py for synthetic deterministic checks. Agent runtime tests are described in tests/runtime-smoke.md and require owner approval for model/quota use. File-level validation does not establish that every agent follows the bootstrap at runtime.
+Run python3 -B -m unittest discover -s ~/ai-env/tests -p 'test_*.py' for the deterministic suite. Runtime procedures are described in tests/runtime-smoke.md. The three owner-approved pilot launches are complete; additional calls require a new approval. File-level checks do not establish native runtime behavior.
 
 ## Capability consistency
 
@@ -36,4 +36,12 @@ Use ~/ai-env/bin/ai-env status, doctor, diff, sync --dry-run, sync, verify, or r
 
 sync keeps the approved three primary adapters consistent and writes inert previews for other supported namespaces under adapters/private/staged/. It cannot activate additional profiles, copy authentication, synchronize native permissions/hooks/plugins, install tools or change model routes. Additional profile rollout remains a separate owner-approved step after runtime validation. A shared instruction file can affect several namespaces; previews do not imply independently writable targets.
 
-verify checks required canonical files, executable presence and managed transaction integrity. Passing means deterministic configuration checks passed, with warnings retained. It does not certify model behavior, tool authorization, MCP connectivity or equivalent skills. Run python3 ~/ai-env/tests/test_environment.py for the synthetic consistency tests. Detailed sanitized findings and limitations are in the research environment-audit/export reports.
+verify checks required canonical files, executable presence and managed transaction integrity. Passing means deterministic configuration checks passed, with warnings retained. It does not certify model behavior, tool authorization, MCP connectivity or equivalent skills. Rollback can recover the approved pilot instructions even if the manifest or an unrelated profile is broken; unexpected target changes still require review.
+
+## Current activation evidence
+
+Codex account-2 demonstrated canonical context/workflow discovery, repository-aware PR drafting, two synthetic checks and handoff fidelity in one fresh session. Claude default stopped before inference because it was not logged in. OpenCode could not connect to its existing loopback provider endpoint. Account configuration was preserved; restore access through your usual owner-managed mechanism before authorizing another smoke test. Paired same-agent preference reload and cross-agent parity remain unproven.
+
+Read [activation_summary](docs/activation_summary.md) and [runtime_validation](docs/runtime_validation.md) for the evidence and limits. The local personal/review/owner_review.md reduces the 737 pending lexical candidates to four owner decisions; recovered project knowledge remains private and unapproved.
+
+python3 ~/ai-env/bin/prepare_capabilities.py renders inert native skill/MCP snippets. python3 ~/ai-env/bin/prepare_rollout.py prepares exact before/after instruction files grouped by physical target. Both write ignored staging only, never profiles, and have no activation mode. Broader activation and native capability selection remain separate owner decisions. See [capability proposal](docs/shared_capability_proposal.md) and [rollout plan](docs/profile_rollout_plan.md).

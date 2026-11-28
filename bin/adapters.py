@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Back up and append native instruction adapters on three isolated primary profiles."""
-import argparse,contextlib,fcntl,hashlib,json,os,stat,tempfile,uuid
+import argparse,contextlib,fcntl,hashlib,json,os,re,stat,tempfile,uuid
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 BEGIN=b'<!-- BEGIN AI-ENV FOUNDATION V1 -->'
@@ -26,9 +26,23 @@ def safe_target(path):
     if path.is_symlink() or path.resolve()!=path.absolute():raise ValueError('Target or ancestor is a symbolic link; activation refused')
     if not path.is_file():raise ValueError('Primary instruction file missing; activation refused')
     if path.stat().st_nlink!=1:raise ValueError('Primary instruction file is hard-linked; activation refused')
+def validate_plan(plan,root,home):
+    """One write-scope check shared by direct CLI and management/rollback paths."""
+    if plan.get('home')!=str(home):raise ValueError('Transaction target home mismatch')
+    if plan.get('phase') not in ('prepared','active','rolled_back'):raise ValueError('Unknown transaction phase')
+    if not re.fullmatch('[a-f0-9]{32}',plan.get('id','')):raise ValueError('Invalid transaction identifier')
+    rows=plan.get('entries',[])
+    expected={str(home/relative):agent for agent,relative in TARGETS.items()}
+    if len(rows)!=3 or {r['target']:r['agent'] for r in rows}!=expected:raise ValueError('Transaction targets exceed approved pilot scope')
+    for row in rows:
+        backup=root/'adapters/backups'/plan['id']/(row['agent']+'.original')
+        if row.get('backup')!=str(backup) or backup.resolve()!=backup.absolute():raise ValueError('Unexpected backup location or symlink')
+        if not re.fullmatch('[a-f0-9]{64}',row.get('before','')) or not re.fullmatch('[a-f0-9]{64}',row.get('after','')):raise ValueError('Invalid transaction hashes')
+    return plan
 def apply(root,home,dry=False):
     private=root/'adapters/private';statefile=private/'active.json'
     old=json.loads(statefile.read_text()) if statefile.exists() else None
+    if old:validate_plan(old,root,home)
     if old and old['phase']!='rolled_back':
         if old['home']!=str(home):raise ValueError('Active transaction belongs to another target home')
         plan=old
@@ -42,10 +56,12 @@ def apply(root,home,dry=False):
     # Complete preflight before creating backups or mutating a target.
     for row in plan['entries']:
         p=Path(row['target']);safe_target(p)
+        if stat.S_IMODE(p.stat().st_mode)!=row['mode']:raise ValueError('Instruction permissions changed outside transaction; review required')
         if sha(p.read_bytes()) not in (row['before'],row['after']):raise ValueError('Instruction changed outside this transaction; review required')
         if p.stat().st_ino!=row.get('inode') and sha(p.read_bytes())==row['before'] and plan is not old:raise ValueError('Target replaced during planning')
     changes=sum(sha(Path(r['target']).read_bytes())!=r['after'] for r in plan['entries'])
     if dry:return dict(action='apply',dry_run=True,files_to_change=changes,profiles=list(TARGETS))
+    private.mkdir(parents=True,exist_ok=True,mode=0o700)
     backup=root/'adapters/backups'/plan['id']
     if not old or old['phase']=='rolled_back':
         backup.mkdir(parents=True,mode=0o700)
@@ -58,6 +74,7 @@ def apply(root,home,dry=False):
         save(statefile,plan) # Crash-recovery journal exists before the first target write.
     for row in plan['entries']:
         p=Path(row['target']);current=p.read_bytes()
+        if stat.S_IMODE(p.stat().st_mode)!=row['mode']:raise ValueError('Instruction permissions changed before write')
         if sha(current)==row['after']:continue
         original=Path(row['backup']).read_bytes()
         if sha(original)!=row['before'] or sha(current)!=row['before']:raise ValueError('Pre-write conflict; rollback or review the prepared transaction')
@@ -70,17 +87,21 @@ def rollback(root,home,dry=False):
     f=root/'adapters/private/active.json'
     if not f.exists():return dict(action='rollback',files_changed=0,phase='no transaction')
     plan=json.loads(f.read_text())
+    validate_plan(plan,root,home)
     if plan['home']!=str(home):raise ValueError('Transaction target home mismatch')
     if plan['phase']=='rolled_back':return dict(action='rollback',files_changed=0,phase='rolled_back')
     for row in plan['entries']:
         p=Path(row['target']);safe_target(p)
+        if stat.S_IMODE(p.stat().st_mode)!=row['mode']:raise ValueError('Instruction permissions changed outside transaction; rollback refused')
         if sha(p.read_bytes()) not in (row['before'],row['after']):raise ValueError('External changes detected; automatic rollback refused')
         if sha(Path(row['backup']).read_bytes())!=row['before']:raise ValueError('Backup integrity mismatch')
     changes=sum(sha(Path(row['target']).read_bytes())!=row['before'] for row in plan['entries'])
     if dry:return dict(action='rollback',dry_run=True,files_to_change=changes)
     for row in plan['entries']:
         p=Path(row['target'])
-        if sha(p.read_bytes())==row['after']:atomic(p,Path(row['backup']).read_bytes(),row['mode'])
+        current=sha(p.read_bytes())
+        if current not in (row['before'],row['after']) or stat.S_IMODE(p.stat().st_mode)!=row['mode']:raise ValueError('External change during rollback; journal retained for recovery')
+        if current==row['after']:atomic(p,Path(row['backup']).read_bytes(),row['mode'])
     plan['phase']='rolled_back';save(f,plan)
     return dict(action='rollback',files_changed=changes,phase='rolled_back')
 def main():
@@ -88,7 +109,9 @@ def main():
     p=argparse.ArgumentParser();p.add_argument('action',choices=['apply','rollback','status']);p.add_argument('--dry-run',action='store_true');p.add_argument('--target-home',type=Path,default=Path.home());args=p.parse_args()
     home=args.target_home.expanduser().absolute();private=ROOT/'adapters/private'
     # Dry-run is read-only, including the absence of new lock/journal files.
-    lock=contextlib.nullcontext() if args.dry_run or args.action=='status' else (private/'apply.lock').open('a')
+    needs_lock=not args.dry_run and args.action!='status' and not (args.action=='rollback' and not (private/'active.json').exists())
+    if needs_lock:private.mkdir(parents=True,exist_ok=True,mode=0o700)
+    lock=(private/'apply.lock').open('a') if needs_lock else contextlib.nullcontext()
     with lock as f:
         if f is not None:fcntl.flock(f.fileno(),fcntl.LOCK_EX)
         if args.action=='status':
