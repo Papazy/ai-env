@@ -1,6 +1,6 @@
 # Foundation activation summary
 
-The foundation now has observed daily-use evidence on Codex account-2 for a small synthetic PR/verification/handoff task. Consistency across all three agents is not achieved: Claude default needs owner authentication, and OpenCode's existing loopback provider endpoint was unavailable. No account or route was changed to hide these failures.
+The foundation has a complete observed synthetic PR/verification/handoff result on Codex account-2. Follow-up tests confirmed that OpenCode now connects through the owner-restored router and claude1 is authenticated. Cross-agent consistency is still incomplete: both headless clients denied canonical-context access. No permission policy was relaxed to hide those results.
 
 ## Implemented corrections
 
@@ -26,7 +26,7 @@ No native instruction block or approved pilot write target was changed. The exis
 - shared_capability_proposal.md: reuse native tools; optional thin skill aliases and Context7 snippets staged only.
 - profile_rollout_plan.md: exact additional instruction changes for five physical targets affecting ten namespaces; approval pending.
 
-The deterministic suite is 33 tests: nine foundation, eleven consistency and thirteen activation/regression tests. Final validation also checks live readback, no-op sync, rollback preview, source preservation, staging idempotence and tracked-file hygiene. These checks are separate from the three quota-consuming runtime attempts.
+The current deterministic suite is 38 tests: nine foundation, eleven consistency and eighteen activation/regression tests. It covers separately approved round budgets, temporary bootstrap restoration, matching claude1 launch semantics and explicit OpenCode workspace selection. Final validation also checks live readback, source preservation, staging idempotence and tracked-file hygiene. Six total owner-approved native launches were used across three rounds; a launch may involve multiple inference requests.
 
 The skill creator's bundled validator failed to import its PyYAML dependency; no packages were installed. The minimal staged formats passed standard-library checks. Cross-agent native skill execution and MCP connectivity remain unverified.
 
@@ -34,6 +34,6 @@ The skill creator's bundled validator failed to import its PyYAML dependency; no
 
 Use the existing Codex account-2 profile in the intended repository. Its pilot adapter points to the canonical seven goals and five workflows. Ask naturally for PR preparation, appropriate verification or a handoff; the observed fixture demonstrates that those procedures can be found and used without pasting them into the task prompt. This is one observed task, not evidence of universal reliability or model superiority.
 
-The owner must resolve Claude login and the existing OpenCode endpoint before further approved runtime attempts. For personalization, review personal/review/owner_review.md: four decisions, not hundreds of excerpts. Separately choose whether native skill aliases or optional MCP add value, then approve the concrete broader instruction changeset after primary validation.
+Router connectivity and selected claude1 authentication were confirmed. A runner directory-selection defect was corrected and verified against OpenCode's native session metadata. The corrected run passed the two fixture assertions, then auto-rejected canonical external-directory access and produced no final draft. Claude1 had three Read/Bash denials. Native interactive approval was not tested. A new permission or native-loading decision and a new launch budget are required to proceed; do not blanket-allow private ai-env state. The temporary claude1 bootstrap and synthetic registry mappings were restored. For personalization, personal/review/owner_review.md still contains four decisions. Broader activation remains unapproved.
 
 Private evidence references AV-R1/R2, AV-P1/P2, AV-C1/C2, AV-L1 and AV-T1 resolve locally. Share these sanitized reports; keep source excerpts, native raw logs, local paths, registry mappings, backups and recovery journals local.

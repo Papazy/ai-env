@@ -40,7 +40,7 @@ verify checks required canonical files, executable presence and managed transact
 
 ## Current activation evidence
 
-Codex account-2 demonstrated canonical context/workflow discovery, repository-aware PR drafting, two synthetic checks and handoff fidelity in one fresh session. Claude default stopped before inference because it was not logged in. OpenCode could not connect to its existing loopback provider endpoint. Account configuration was preserved; restore access through your usual owner-managed mechanism before authorizing another smoke test. Paired same-agent preference reload and cross-agent parity remain unproven.
+Codex account-2 demonstrated canonical context/workflow discovery, repository-aware PR drafting, two synthetic checks and handoff fidelity. The owner then restored 9router and selected claude1: both clients now connect. A follow-up exposed and corrected a runner workspace-selection defect; OpenCode's native session directory now matches the synthetic fixture and its two assertions passed. Canonical-context reads are still blocked by the existing headless permissions in both Claude1 and OpenCode. All temporary bootstrap/registry changes were restored. Six explicitly approved launches are exhausted; further calls require new approval. Interactive per-operation approvals, paired global-preference reload and cross-agent parity remain unproven.
 
 Read [activation_summary](docs/activation_summary.md) and [runtime_validation](docs/runtime_validation.md) for the evidence and limits. The local personal/review/owner_review.md reduces the 737 pending lexical candidates to four owner decisions; recovered project knowledge remains private and unapproved.
 

@@ -2,7 +2,7 @@
 
 Observed on 28 November 2026. Evidence AV-R1 is the private launch journal and retained native event streams; AV-R2 is the independently checked runtime evidence summary. The owner approved one invocation per pilot, three total, no launch retries, 180 seconds per invocation, and a 1,500-output-token cap where supported.
 
-## Actual results
+## Initial three-launch results
 
 | Agent / profile | Installed version | Model evidence | Elapsed | Result |
 |---|---|---|---:|---|
@@ -50,3 +50,35 @@ Cross-agent parity is not established. The unavailable pilots need access restor
 Reproduction: tests/runtime_smoke.py prepares only synthetic fixtures by default. Its explicit run mode requires an owner approval record, reserves each launch before execution, retains private logs, refuses repeated pilot launches, and restores the project registry. Do not reset the journal to bypass the approved budget. If a process is externally killed, inspect the private recovery evidence before touching the registry.
 
 Claude output/retry settings follow the [native environment reference](https://code.claude.com/docs/en/env-vars). These controls do not establish a total monetary or inference-request limit.
+
+## Follow-up after owner restored 9router and selected claude1
+
+The owner separately approved two additional launches, then one additional OpenCode launch to validate a runner correction. All six total launches are accounted for across three immutable round journals. No round was reset. Evidence AV-R3 retains the two-launch follow-up; AV-R4 retains the corrected-workspace run and native session-directory metadata.
+
+| Round / agent | Connection | Native model label | Elapsed | Functional outcome |
+|---|---|---|---:|---|
+| Follow-up / Claude claude1 | Authenticated | claude-opus-5-5 | 16.163 s | Three Read/Bash requests denied by existing policy; task stopped |
+| Follow-up / OpenCode | Connected through restored existing router | ag/claude-sonnet-4-6 | 71.280 s | Invalid fixture run: native session directory was the canonical library, not the synthetic repository |
+| Workspace correction / OpenCode | Connected | ag/claude-sonnet-4-6 | 23.250 s | Correct fixture; two assertions passed; canonical-directory access auto-rejected; no final draft/handoff |
+
+The claude1 shell function was inspected, not executed. It selects the account-1 configuration namespace and unsets inherited Anthropic routing variables. The native invocation reproduced those child-environment semantics without reading or copying credentials. A temporary native bootstrap was appended only for this test and restored to the original absence afterward. This is not permanent account-1 activation or permission approval.
+
+### Runner defect and corrected evidence
+
+The first follow-up relied on subprocess cwd while retaining the parent's PWD and omitting OpenCode's explicit directory flag. The retained native session metadata identifies the wrong directory, so its draft and invented handoff criteria cannot evaluate the requested fixture. This is a test-setup failure; it must not be attributed to model ability. That invalid run also used ten configured filesystem/Git MCP calls despite the prompt's restriction. It remains an observed trace, not a valid comparison task.
+
+The driver now pins PWD, passes the native --dir option, states the exact task repository and requests a pwd/Git-root check before work. A deterministic regression covers that command/environment construction. In the separately approved run, native session-directory metadata and the first successful command both matched the synthetic repository. This establishes that the directory correction worked for that invocation.
+
+Six Bash calls completed: root confirmation, actual diff inspection, file listing, handoff/template reading, the two-assertion check and CLI lookup. Two subsequent Bash calls targeting the canonical directory failed. Native stderr explicitly reported external_directory permission requests being auto-rejected. No MCP tool was called in this corrected run. The CLI exited zero with its last step reason tool-calls, without final text: this is incomplete task evidence, not success.
+
+Claude1 likewise reached the model but reported three native permission denials: personal defaults, a workflow file, and a compound Git/CLI command. It stopped instead of claiming verification. These are headless permission results, not authentication failures and not evidence of owner rejection in this conversation. The owner's quota approval does not automatically answer a separate CLI's file/tool permission prompts. Interactive approval behavior was not tested.
+
+### What remains unverified
+
+OpenCode's fixture checks and effective CLI lookup passed. Its personal-preference retrieval, workflow loading, scoped-project canary and exact output handoff were not completed in the corrected run. Claude1 could not read the required preference/workflow files. Thus Codex remains the only pilot with a complete observed synthetic PR/handoff result.
+
+No permission policy was broadened. Native interactive per-operation approval, or a separately reviewed native-loading adapter, must be considered before another headless test. Do not blanket-allow the entire canonical directory: it also contains private evidence, backups and review material. All original round files, all 193 protected files and the empty project registry were preserved; the temporary account-1 bootstrap was removed. There is no permanent new profile activation.
+
+Claude1 reported native input_tokens 4, cache_creation_input_tokens 18064, cache_read_input_tokens 36311 and output_tokens 1009, including a thinking_tokens detail of 131. Its native cost counter was 0.1719702 USD with costBasis list; this is not verified billed API or subscription spending. OpenCode's per-step token records are retained locally without silently combining cache-overlapping fields. Its zero cost fields do not establish zero actual spending. Output targets remain soft where no native cap is applied.
+
+The current deterministic suite has 38 passing tests. Further model launches, permanent profile activation and any permission change require new explicit owner authorization; the six approved launches are exhausted.

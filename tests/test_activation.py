@@ -18,6 +18,7 @@ import context as context_helper
 import environment as env
 import prepare_rollout as rollout
 import prepare_capabilities as capabilities
+import runtime_smoke as smoke
 
 
 def fixture(temp):
@@ -30,6 +31,57 @@ def fixture(temp):
 
 
 class Activation(unittest.TestCase):
+    def test_smoke_launch_pins_workspace_and_matches_claude1_wrapper(self):
+        repo=Path('/synthetic/fixture')
+        with patch.object(smoke.shutil,'which',return_value='/native/agent'),patch.dict(smoke.os.environ,{'PWD':'/wrong-parent','ANTHROPIC_API_KEY':'synthetic-value'}):
+            command,environment=smoke.launch_configuration('opencode','opencode',repo,'synthetic prompt')
+            self.assertEqual(command[command.index('--dir')+1],str(repo))
+            self.assertEqual(environment['PWD'],str(repo))
+            command,environment=smoke.launch_configuration('claude','claude-acc-1',repo,'synthetic prompt')
+            self.assertNotIn('ANTHROPIC_API_KEY',environment)
+            self.assertTrue(environment['CLAUDE_CONFIG_DIR'].endswith('/.claude-acc-1'))
+            self.assertEqual(environment['CLAUDE_CODE_MAX_OUTPUT_TOKENS'],'1500')
+
+    def test_followup_approval_is_scoped_and_does_not_expand_launch_count(self):
+        approval=dict(owner_approved=True,profiles={'claude':'claude-acc-1','opencode':'opencode'},max_invocations=2,max_seconds_per_invocation=180)
+        self.assertEqual(smoke.approved_profiles(approval),approval['profiles'])
+        approval['max_invocations']=3
+        with self.assertRaises(ValueError):smoke.approved_profiles(approval)
+        approval['max_invocations']=2;approval['profiles']['claude']='claude-acc-27'
+        with self.assertRaises(ValueError):smoke.approved_profiles(approval)
+
+    def test_exhausted_initial_round_is_not_reset_by_driver(self):
+        with tempfile.TemporaryDirectory() as temp:
+            private=Path(temp).resolve()
+            initial={'launches':[{'agent':x} for x in ['claude','codex','opencode']]}
+            (private/'runtime.json').write_text(json.dumps(initial))
+            approval=private/'approval.json';approval.write_text(json.dumps(dict(owner_approved=True,max_invocations=3,max_seconds_per_invocation=180)))
+            with patch.object(smoke,'PRIVATE',private),patch.object(smoke.subprocess,'Popen',side_effect=AssertionError('must not invoke')):
+                with self.assertRaises(ValueError):smoke.run('claude',approval)
+            self.assertEqual(json.loads((private/'runtime.json').read_text()),initial)
+
+    def test_temporary_claude1_adapter_restores_absence_and_existing_mode(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root,home=fixture(temp);private=root/'private';private.mkdir()
+            folder=home/'.claude-acc-1';folder.mkdir();target=folder/'CLAUDE.md'
+            with patch.object(smoke,'ROOT',root):
+                record=smoke.temporary_adapter(home,private)
+                self.assertIn(ad.BEGIN,target.read_bytes())
+                self.assertTrue(smoke.restore_adapter(record));self.assertFalse(target.exists())
+                target.write_text('Existing owner guidance\n');target.chmod(0o640)
+                record=smoke.temporary_adapter(home,private)
+                self.assertTrue(smoke.restore_adapter(record))
+            self.assertEqual(target.read_text(),'Existing owner guidance\n')
+            self.assertEqual(stat.S_IMODE(target.stat().st_mode),0o640)
+
+    def test_temporary_claude1_adapter_does_not_discard_owner_edits(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root,home=fixture(temp);private=root/'private';private.mkdir()
+            folder=home/'.claude-acc-1';folder.mkdir();target=folder/'CLAUDE.md'
+            with patch.object(smoke,'ROOT',root):record=smoke.temporary_adapter(home,private)
+            target.write_bytes(target.read_bytes()+b'Owner correction\n')
+            with self.assertRaises(ValueError):smoke.restore_adapter(record)
+            self.assertIn(b'Owner correction',target.read_bytes())
     def test_direct_cli_creates_private_state_on_first_apply(self):
         with tempfile.TemporaryDirectory() as temp:
             root,home=fixture(temp)

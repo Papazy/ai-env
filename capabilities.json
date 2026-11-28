@@ -171,7 +171,7 @@
   "purpose": "Shared engineering capabilities independent of account identity",
   "rollout": {
     "additional_profile_approval": null,
-    "runtime_validation": "Three one-launch pilot attempts approved; certification depends on observed results in docs/runtime_validation.md",
+    "runtime_validation": "Certification depends on observed native results; scoped launch approvals are recorded privately. See docs/runtime_validation.md",
     "scope": "three existing primary profiles only"
   },
   "schema_version": 1,

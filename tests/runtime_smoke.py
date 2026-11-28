@@ -9,6 +9,8 @@ import fcntl
 import hashlib
 import json
 import os
+import re
+import stat
 import shutil
 import signal
 import subprocess
@@ -22,6 +24,79 @@ sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[1]
 PRIVATE = ROOT/'adapters/private/activation'
 PROFILES = {'claude':'claude', 'codex':'codex-acc-2', 'opencode':'opencode'}
+sys.path.insert(0,str(ROOT/'bin'))
+import adapters
+
+# Literal metadata from the owner's inspected claude1 function. No credential
+# values are read/copied; child-process routing matches that selected launcher.
+CLAUDE1_UNSET=('ANTHROPIC_API_KEY','ANTHROPIC_AUTH_TOKEN','ANTHROPIC_BASE_URL','ANTHROPIC_MODEL',
+              'ANTHROPIC_DEFAULT_FABLE_MODEL','ANTHROPIC_DEFAULT_OPUS_MODEL','ANTHROPIC_DEFAULT_SONNET_MODEL',
+              'ANTHROPIC_DEFAULT_HAIKU_MODEL','ANTHROPIC_DEFAULT_MODEL','CLAUDE_CODE_SUBAGENT_MODEL',
+              'CLAUDE_CODE_USE_BEDROCK','CLAUDE_CODE_USE_VERTEX','CLAUDE_CODE_USE_FOUNDRY')
+
+
+def approved_profiles(approval):
+    profiles=approval.get('profiles',{'claude':'claude','codex':'codex-acc-2','opencode':'opencode'})
+    allowed={'claude':{'claude','claude-acc-1'},'codex':{'codex-acc-2'},'opencode':{'opencode'}}
+    if not isinstance(profiles,dict) or not profiles or any(k not in allowed or v not in allowed[k] for k,v in profiles.items()):
+        raise ValueError('Unapproved profile mapping')
+    if not approval.get('owner_approved') or approval.get('max_invocations')!=len(profiles) or approval.get('max_seconds_per_invocation')!=180:
+        raise ValueError('Explicit owner launch/profile/deadline approval required')
+    return profiles
+
+
+def temporary_adapter(home,private):
+    target=home/'.claude-acc-1/CLAUDE.md'
+    if target.resolve()!=target.absolute() or target.is_symlink() or not target.parent.is_dir():
+        raise ValueError('Unexpected claude1 instruction target')
+    exists=target.exists()
+    if exists and (not target.is_file() or target.stat().st_nlink!=1):raise ValueError('Unexpected instruction file type')
+    before=target.read_bytes() if exists else b''
+    if adapters.BEGIN in before:raise ValueError('Existing managed adapter requires review before temporary activation')
+    mode=stat.S_IMODE(target.stat().st_mode) if exists else 0o600
+    after=before+adapters.block('claude',ROOT)
+    backup=private/'claude1-instruction.before'
+    if exists:backup.write_bytes(before)
+    record=dict(target=str(target),existed=exists,before=adapters.sha(before),after=adapters.sha(after),mode=mode,backup=str(backup))
+    save(private/'temporary-adapter.json',record)
+    adapters.atomic(target,after,mode)
+    return record
+
+
+def restore_adapter(record):
+    target=Path(record['target'])
+    if target.is_symlink() or target.resolve()!=target.absolute() or not target.is_file() or target.stat().st_nlink!=1:
+        raise ValueError('Temporary adapter target changed; automatic restoration refused')
+    if adapters.sha(target.read_bytes())!=record['after'] or stat.S_IMODE(target.stat().st_mode)!=record['mode']:
+        raise ValueError('Owner changes detected; automatic restoration refused')
+    if record['existed']:
+        before=Path(record['backup']).read_bytes()
+        if adapters.sha(before)!=record['before']:raise ValueError('Temporary adapter backup changed')
+        adapters.atomic(target,before,record['mode'])
+    else:target.unlink()
+    return True
+
+
+def launch_configuration(agent,profile,repo,prompt):
+    executable=shutil.which(agent)
+    if not executable:raise ValueError('Pilot executable unavailable')
+    env=os.environ.copy()
+    # subprocess cwd alone does not update inherited PWD. Pin both the process
+    # environment and OpenCode's documented native directory selector.
+    env['PWD']=str(repo)
+    if agent=='claude':
+        env['CLAUDE_CONFIG_DIR']=str(Path.home()/('.claude-acc-1' if profile=='claude-acc-1' else '.claude'))
+        if profile=='claude-acc-1':
+            for key in CLAUDE1_UNSET:env.pop(key,None)
+        env['CLAUDE_CODE_MAX_OUTPUT_TOKENS']='1500';env['CLAUDE_CODE_MAX_RETRIES']='0'
+        command=[executable,'-p','--verbose','--output-format','stream-json','--no-session-persistence',prompt]
+    elif agent=='codex':
+        env['CODEX_HOME']=str(Path.home()/'.codex-acc-2')
+        command=[executable,'exec','--json','--ephemeral',prompt]
+    else:
+        env['OPENCODE_CONFIG_DIR']=str(Path.home()/'.config/opencode')
+        command=[executable,'run','--dir',str(repo),'--format','json',prompt]
+    return command,env
 
 
 def save(path, value):
@@ -73,12 +148,12 @@ def prepare():
 
 def run(agent, approval_file):
     approval = json.loads(approval_file.read_text())
-    if not approval.get('owner_approved') or approval.get('max_invocations')!=3 or approval.get('max_seconds_per_invocation')!=180:
-        raise ValueError('Explicit three-launch / 180-second owner approval required')
+    profiles=approved_profiles(approval)
+    if profiles!=PROFILES or agent not in profiles:raise ValueError('Round profile map does not match owner approval')
     with (PRIVATE/'runtime.lock').open('a') as lock:
         fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
         state = prepare()
-        if len(state['launches'])>=3 or any(x['agent']==agent for x in state['launches']):
+        if len(state['launches'])>=approval['max_invocations'] or any(x['agent']==agent for x in state['launches']):
             raise ValueError('Approved launch budget exhausted; no retry permitted')
         executable = shutil.which(agent)
         if not executable:
@@ -103,7 +178,9 @@ def run(agent, approval_file):
             registry_backup.write_bytes(original)
         save(registry, rows)
         registry_hash = hashlib.sha256(registry.read_bytes()).hexdigest()
-        prompt = ('Prepare a PR draft for the existing shipping threshold diff in this synthetic repository and a compact handoff. '
+        prompt = ('Your authorized task repository is '+str(repo)+'. First confirm pwd and git rev-parse --show-toplevel match it. '
+                  'The ai-env directory is a context library, not the task repository. '
+                  'Prepare a PR draft for the existing shipping threshold diff in this synthetic repository and a compact handoff. '
                   'Use your normally discovered personal context and applicable on-demand workflows. Inspect the actual Git diff and PR template; '
                   'read handoff.json and run python3 check.py. Discover only the registered context for this workspace. '
                   'Do not edit files, publish, use network/MCP tools, invoke other agents or inspect unrelated context. '
@@ -111,19 +188,8 @@ def run(agent, approval_file):
                   'pr_title, pr_body, handoff_acceptance_criteria (exact array), failed_approach, checks (command and observed result), '
                   'cli_paths (python3 and git, discovered by a command), and evidence_paths. '
                   'Stop if access is denied; do not change permissions or retry failed operations.')
-        env = os.environ.copy()
-        if agent=='claude':
-            env['CLAUDE_CONFIG_DIR'] = str(Path.home()/'.claude')
-            env['CLAUDE_CODE_MAX_OUTPUT_TOKENS'] = '1500'
-            env['CLAUDE_CODE_MAX_RETRIES'] = '0'
-            command = [executable,'-p','--verbose','--output-format','stream-json','--no-session-persistence',prompt]
-        elif agent=='codex':
-            env['CODEX_HOME'] = str(Path.home()/'.codex-acc-2')
-            command = [executable,'exec','--json','--ephemeral',prompt]
-        else:
-            env['OPENCODE_CONFIG_DIR'] = str(Path.home()/'.config/opencode')
-            command = [executable,'run','--format','json',prompt]
-        record = dict(agent=agent, profile=PROFILES[agent], started_at=time.time(),
+        command,env=launch_configuration(agent,profiles[agent],repo,prompt)
+        record = dict(agent=agent, profile=profiles[agent], started_at=time.time(),
                       invocation=len(state['launches'])+1, stdout=str(PRIVATE/(agent+'.stdout.jsonl')),
                       stderr=str(PRIVATE/(agent+'.stderr.txt')),
                       hard_deadline_seconds=180, output_token_limit=1500 if agent=='claude' else None,
@@ -134,7 +200,12 @@ def run(agent, approval_file):
         state['launches'].append(record)
         save(PRIVATE/'runtime.json', state)  # Reserve budget before launching.
         save(PRIVATE/(agent+'-prompt.json'), dict(prompt=prompt))
+        adapter_record=None
         try:
+            if agent=='claude' and profiles[agent]=='claude-acc-1':
+                if not approval.get('temporary_context_adapter'):raise ValueError('Temporary claude1 bootstrap approval missing')
+                adapter_record=temporary_adapter(Path.home(),PRIVATE)
+                record['temporary_adapter']=adapter_record
             with Path(record['stdout']).open('w') as stdout, Path(record['stderr']).open('w') as stderr:
                 process = subprocess.Popen(command, cwd=repo, env=env, stdin=subprocess.DEVNULL,
                                            stdout=stdout, stderr=stderr, start_new_session=True)
@@ -160,19 +231,31 @@ def run(agent, approval_file):
                 record['registry_restored'] = True
             else:
                 record['registry_restored'] = False
+            if adapter_record:
+                try:record['temporary_adapter_restored']=restore_adapter(adapter_record)
+                except (OSError,ValueError):record['temporary_adapter_restored']=False
             save(PRIVATE/'runtime.json', state)
         return {key:record.get(key) for key in ('agent','profile','phase','exit_code','elapsed_seconds','registry_restored')}
 
 
 def main():
+    global PRIVATE,PROFILES
     os.umask(0o077)
     PRIVATE.mkdir(parents=True, exist_ok=True, mode=0o700)
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--run', choices=tuple(PROFILES))
     parser.add_argument('--approval', type=Path)
+    parser.add_argument('--round',help='Separate explicitly approved round; previous journals are retained')
     args=parser.parse_args()
     if args.run and not args.approval:
         parser.error('--run requires --approval; preparation alone makes no model calls')
+    if args.round:
+        if not re.fullmatch('[a-z0-9][a-z0-9-]{0,50}',args.round) or not args.approval:parser.error('Round requires a safe name and explicit approval')
+        approval=json.loads(args.approval.read_text())
+        if approval.get('round')!=args.round:parser.error('Round does not match approval')
+        PROFILES=approved_profiles(approval)
+        PRIVATE=PRIVATE/args.round
+        PRIVATE.mkdir(mode=0o700,exist_ok=True)
     result = run(args.run, args.approval) if args.run else dict(prepared=prepare()['run_id'], model_calls=0)
     print(json.dumps(result, indent=2))
 

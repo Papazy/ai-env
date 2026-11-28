@@ -26,7 +26,7 @@ The thin skills contain only name/description metadata and a reference to the re
 |---|---|---|---|
 | Claude 2.1.328 | Selected config namespace's skills directory | mcpServers object, type http and public URL | Native scope/connection approval; do not edit credential-containing user stores manually |
 | Codex 0.172.0 | Shared HOME/.agents/skills, after broader-scope approval | TOML mcp_servers entry, enabled false | Shared placement affects profiles; legacy CODEX_HOME placement is not certified |
-| OpenCode 1.18.34 | Global config skills or an approved shared compatible directory | mcp object, type remote, enabled false | Avoid installing identical aliases through several discovery paths; runtime still blocked by provider connectivity |
+| OpenCode 1.18.34 | Global config skills or an approved shared compatible directory | mcp object, type remote, enabled false | Connectivity restored; headless external-directory approval still blocks canonical reads |
 
 Claude's staged snippet is not disabled by an invented JSON key: it remains inert because it is outside any active MCP configuration. Copying it into an active location can enable a connection and requires separate approval. No generic config merger is provided. Proposed edits must be merged against the actual destination, preserve unrelated entries, retain a preimage and verify the native result after approval. This avoids treating a credential-free snippet as permission to replace an entire config file.
 
@@ -37,3 +37,9 @@ The bundled skill validator could not run because PyYAML is absent. No dependenc
 The [Codex skill documentation](https://developers.openai.com/codex/skills/) describes shared user HOME/.agents/skills discovery. [Claude skill documentation](https://code.claude.com/docs/en/skills) describes native personal/project skills. [OpenCode V1 skill documentation](https://opencode.ai/v1/docs/skills/) documents its native and compatible shared locations. The latest OpenCode documentation describes a newer generation; it was not assumed to describe installed 1.18.34. Context7 returned 1.18.35 as its closest indexed source, not an exact-version runtime guarantee.
 
 MCP formats are grounded in [Codex MCP configuration](https://developers.openai.com/codex/mcp/), [Claude MCP configuration](https://code.claude.com/docs/en/mcp), [OpenCode V1 MCP configuration](https://opencode.ai/v1/docs/mcp-servers/) and the existing inspected declarations. None of those references establishes that an endpoint is reachable, authorized or useful for every task.
+
+## Observed native permission boundary
+
+Follow-up evidence now distinguishes transport availability from context access. Claude1 authenticated but its headless Read/Bash requests were denied. OpenCode connected and ran fixture checks in the correct repository, but auto-rejected external-directory reads of the canonical library. The staged skill aliases also reference canonical workflow files; native format validity alone therefore does not establish usable on-demand loading under these policies.
+
+The owner can evaluate native interactive per-operation approval, or approved native imports/generated self-contained skill material for the small public context surface. Neither option has been activated or runtime-certified here. Keep detailed workflows on demand, one authoritative canonical source, and private state outside the automatically loaded surface. Do not solve this by broadly allowing the entire ai-env directory or copying authentication. More model calls require a new budget.

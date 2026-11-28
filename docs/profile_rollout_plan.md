@@ -24,7 +24,7 @@ Re-running unchanged staging returns the same plan ID and zero changed payloads.
 
 ## Activation gate
 
-1. Resolve the two unavailable primary runtimes and obtain a new quota allowance for validation. Retain failed evidence; do not select another account automatically.
+1. Use the owner-selected claude1 namespace for further Claude validation. Its authentication and OpenCode connectivity are now confirmed, but headless canonical-context access is blocked. Obtain an explicit native-loading/permission decision and a new quota allowance. Account-1 had a temporary bootstrap only; permanent activation is still part of a separately approved changeset. Retain all failed and invalid setup evidence.
 2. Review the five physical changes, the six-namespace shared Codex target and their exact preimages. Refresh staging if any source or alias changes.
 3. Obtain explicit owner approval for this exact instruction changeset. Native skill aliases and optional MCP integrations are separate decisions; instruction approval does not imply capability activation.
 4. Under that approval, use a reviewed executor with the existing atomic-write/backup primitives. Preflight every target and original hash before the first write, journal before mutation, preserve symlinks and modes, and verify readback. No broader executor was run or silently added to the primary-only sync command.

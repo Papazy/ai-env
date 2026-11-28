@@ -1,6 +1,6 @@
 # Runtime smoke procedures and current result
 
-These tests invoke installed agents and consume provider or subscription quota. The owner-approved initial allowance of one launch per pilot has been consumed. Codex completed the synthetic task; Claude was blocked by authentication and OpenCode by provider connectivity. See ../docs/runtime_validation.md. New attempts require a new owner-approved budget; do not reset the private launch journal to retry.
+These tests invoke installed agents and consume provider or subscription quota. The initial three-launch allowance, a separately approved two-launch follow-up and a one-launch workspace correction are consumed. Codex completed the initial task. Follow-ups confirmed OpenCode connectivity and claude1 authentication, corrected the OpenCode directory selection, and exposed headless permission denials for canonical context. See ../docs/runtime_validation.md. New attempts require a new owner-approved budget; do not reset private launch journals to retry. The --round option selects a separate explicitly approved ledger rather than erasing earlier results.
 
 Use only synthetic workspaces, disposable task records and a test copy of the personal environment. Retain the same native provider and permission settings. Agent settings and account routes must not be altered to run a test. Log the actual model, profile, invocation, loaded evidence and result. The pilot targets Codex account-2, default Claude Code and default OpenCode. Start fresh sessions for each.
 
