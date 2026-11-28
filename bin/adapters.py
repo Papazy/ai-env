@@ -26,6 +26,9 @@ def safe_target(path):
     if path.is_symlink() or path.resolve()!=path.absolute():raise ValueError('Target or ancestor is a symbolic link; activation refused')
     if not path.is_file():raise ValueError('Primary instruction file missing; activation refused')
     if path.stat().st_nlink!=1:raise ValueError('Primary instruction file is hard-linked; activation refused')
+def guard_native_rollout(root):
+    for path in (root/'adapters/private/native-rollout').glob('*/journal.json'):
+        if json.loads(path.read_text()).get('phase')!='rolled_back':raise ValueError('Native rollout is active; use its exact-plan rollback before legacy adapter operations')
 def validate_plan(plan,root,home):
     """One write-scope check shared by direct CLI and management/rollback paths."""
     if plan.get('home')!=str(home):raise ValueError('Transaction target home mismatch')
@@ -40,6 +43,7 @@ def validate_plan(plan,root,home):
         if not re.fullmatch('[a-f0-9]{64}',row.get('before','')) or not re.fullmatch('[a-f0-9]{64}',row.get('after','')):raise ValueError('Invalid transaction hashes')
     return plan
 def apply(root,home,dry=False):
+    guard_native_rollout(root)
     private=root/'adapters/private';statefile=private/'active.json'
     old=json.loads(statefile.read_text()) if statefile.exists() else None
     if old:validate_plan(old,root,home)
@@ -84,6 +88,7 @@ def apply(root,home,dry=False):
     plan['phase']='active';save(statefile,plan)
     return dict(action='apply',files_changed=changes,transaction=plan['id'],phase='active')
 def rollback(root,home,dry=False):
+    guard_native_rollout(root)
     f=root/'adapters/private/active.json'
     if not f.exists():return dict(action='rollback',files_changed=0,phase='no transaction')
     plan=json.loads(f.read_text())

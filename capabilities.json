@@ -134,13 +134,27 @@
     "policy": "Optional native integrations; live profile observations are private. Sync never enables a server or copies credentials, provider routes or session state.",
     "status": "unverified"
   },
+  "native_rollout_proposal": {
+    "MCP_changes": [],
+    "context": "generated native defaults plus self-contained on-demand skills",
+    "executor": "bin/rollout.py",
+    "permission_changes": [],
+    "private_plan_directory": "adapters/private/native-rollout",
+    "runtime": "unverified; no new model quota approved",
+    "source_generator": "bin/native_context.py",
+    "status": "staged; owner approval pending"
+  },
   "portable_skills": {
     "approved": [],
-    "policy": "Three inert workflow aliases are proposed, not approved or registered. Existing native skills remain installed; no provider, permission or skill installation is synchronized automatically.",
+    "policy": "Seven self-contained generated skills are proposed for exact-plan native rollout; not yet approved or installed. Existing native skills, providers and permissions are preserved.",
     "proposed": [
+      "ai-env-context",
       "ai-env-pr",
       "ai-env-verify",
-      "ai-env-handoff"
+      "ai-env-handoff",
+      "ai-env-preference",
+      "ai-env-writing",
+      "ai-env-ui"
     ],
     "status": "unverified"
   },

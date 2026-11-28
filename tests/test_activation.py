@@ -215,8 +215,11 @@ class Activation(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             root,home=fixture(temp)
             shutil.copytree(ROOT/'adapters/templates',root/'adapters/templates')
+            import native_context
+            for name in native_context.generate(ROOT)['sources']:
+                path=root/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes((ROOT/name).read_bytes())
             first=capabilities.prepare(root);second=capabilities.prepare(root)
-            self.assertEqual(first['staged_files'],6)
+            self.assertEqual(first['staged_files'],10)
             self.assertEqual(second['files_changed'],0)
             output=root/'adapters/private/capability-proposal/mcp'
             import tomllib

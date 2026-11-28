@@ -261,6 +261,10 @@ def sync(root, home, manifest, snapshot, dry=False):
 
 
 def main():
+    if len(sys.argv)>1 and sys.argv[1]=='rollout':
+        import rollout
+        sys.argv.pop(1)
+        return rollout.main()
     os.umask(0o077)
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=('status','doctor','diff','sync','verify','rollback'))
@@ -285,6 +289,20 @@ def main():
                     result=adapters.rollback(ROOT,home)
             print(json.dumps(result,indent=2))
             return 0
+        native_journals=[]
+        for path in (ROOT/'adapters/private/native-rollout').glob('*/journal.json'):
+            if json.loads(path.read_text()).get('phase')!='rolled_back':native_journals.append(path)
+        if native_journals:
+            if len(native_journals)!=1:raise ValueError('Multiple active native rollouts require recovery review')
+            import rollout
+            ident=native_journals[0].parent.name
+            state=rollout.inspect(ROOT,ident)
+            if args.action=='sync':raise ValueError('Native rollout uses a new exact plan for source updates; use rollout plan/apply')
+            if args.record:raise ValueError('Use exact-plan private recovery evidence for native status')
+            expected='after_matches' if state['phase']=='active' else None
+            passed=expected is not None and state['canonical_sources_current'] and state['implementation_current'] and all(r[expected] for r in state['entries'])
+            print(json.dumps(dict(action=args.action,native_rollout=state,passed=passed,runtime='not certified by file checks'),indent=2))
+            return 0 if passed or args.action in ('status','diff') else 1
         manifest = load_manifest(ROOT)
         snapshot = collect(ROOT, home, manifest)
         health = doctor(snapshot)

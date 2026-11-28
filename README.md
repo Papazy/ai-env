@@ -12,6 +12,8 @@ A deterministic discovery helper is available as python3 ~/ai-env/bin/context.py
 
 ## Activation and rollback
 
+Current proposal: [daily-use native activation](docs/daily_use_activation.md). It replaces pointer-only adapters with generated native defaults and self-contained on-demand skills, with zero permission/MCP changes. It is staged, not active. The exact-plan executor is available through ai-env rollout; owner approval is required before apply. The commands below describe the currently active legacy pilot and its recovery.
+
 The initial primary profiles are Codex account-2, default Claude Code, and default OpenCode. Codex default, Orca runtime and four Orca-managed slots share one instruction file: six namespaces in total. Selecting account-2 for the pilot avoids changing that shared target. No account is switched by applying an adapter.
 
 Run python3 ~/ai-env/bin/adapters.py apply --dry-run to inspect the primary-profile plan, then use apply to append missing adapters. A second apply is a no-op. Start a fresh agent session after activation. Claude uses its native file import. Codex and OpenCode use a concise read instruction in their existing global instruction files.
@@ -45,3 +47,5 @@ Codex account-2 demonstrated canonical context/workflow discovery, repository-aw
 Read [activation_summary](docs/activation_summary.md) and [runtime_validation](docs/runtime_validation.md) for the evidence and limits. The owner subsequently resolved the four personalization decisions and confirmed six preferences; see [confirmed personalization](docs/confirmed_personalization_update.md). Universal writing, PR and UI guidance are on demand under standards/. The detailed UI application checklist remains proposed. Historical project knowledge stays private and unapproved; the local personal/review/owner_review.md records the resolution without promoting the 737 lexical candidates.
 
 python3 ~/ai-env/bin/prepare_capabilities.py renders inert native skill/MCP snippets. python3 ~/ai-env/bin/prepare_rollout.py prepares exact before/after instruction files grouped by physical target. Both write ignored staging only, never profiles, and have no activation mode. Broader activation and native capability selection remain separate owner decisions. See [capability proposal](docs/shared_capability_proposal.md) and [rollout plan](docs/profile_rollout_plan.md).
+
+Use ~/ai-env/bin/ai-env rollout plan for the current generated-native changeset. Its apply and rollback subcommands operate only on an exact approved plan ID. Older prepare_rollout.py artifacts remain available for provenance but are superseded by this native plan. prepare_capabilities.py now stages the seven self-contained skills from canonical sources, rather than the old reference-only aliases. Private artifacts are never generator inputs.

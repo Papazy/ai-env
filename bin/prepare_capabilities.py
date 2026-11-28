@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 sys.dont_write_bytecode=True
 import adapters
+import native_context
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -27,10 +28,9 @@ def prepare(root):
     output=root/'adapters/private/capability-proposal'
     output.mkdir(parents=True,exist_ok=True,mode=0o700)
     files={}
-    for skill in sorted((root/'adapters/templates/skills').glob('*/SKILL.md')):
-        name=skill.parent.name
+    generated=native_context.generate(root)
+    for name,data in generated['skills'].items():
         if not re.fullmatch('[a-z0-9]+(?:-[a-z0-9]+)*',name):raise ValueError('Invalid native skill name')
-        data=skill.read_bytes()
         if not data.startswith(('---\nname: '+name+'\n').encode()):raise ValueError('Skill name and directory mismatch')
         files['skills/'+name+'/SKILL.md']=data
     definition=json.loads((root/'adapters/templates/mcp/context7.json').read_text())
@@ -43,9 +43,10 @@ def prepare(root):
     plan=dict(approval_status='pending',profile_writes=0,
               staged_files={name:adapters.sha(data) for name,data in files.items()},
               deployment='No automatic deployment. Select capabilities and native targets after owner approval; preserve existing entries and permissions.',
-              skill_targets=dict(claude='selected CLAUDE_CONFIG_DIR/skills; each namespace requires approval',
-                                 codex='HOME/.agents/skills is shared; legacy CODEX_HOME/skills discovery needs separate native validation',
-                                 opencode='XDG config opencode/skills or compatible shared HOME/.agents/skills; avoid duplicate installs'),
+              canonical_sources=generated['sources'],
+              skill_targets=dict(claude='selected native skill-directory aliases to the shared physical skill set; exact-plan approval required',
+                                 codex='HOME/.agents/skills; one shared physical set, not per-account copies',
+                                 opencode='compatible HOME/.agents/skills discovery; no second OpenCode installation'),
               mcp_notes='Codex/OpenCode snippets explicitly disabled. Claude snippet is inert in staging only; do not copy into an active .mcp.json before native scope/auth approval.')
     target=output/'plan.json';data=(json.dumps(plan,indent=2)+'\n').encode()
     if not target.exists() or target.read_bytes()!=data:adapters.atomic(target,data)
